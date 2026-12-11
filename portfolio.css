@@ -5,7 +5,7 @@
   --muted: #595752;
   --line: #c9c4ba;
   --accent: #ff8f78;
-  font-family: system-ui, sans-serif;
+  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   color: var(--ink);
   background: var(--paper);
 }
@@ -16,16 +16,16 @@ a { color: inherit; text-underline-offset: .2em; }
 a:focus-visible, button:focus-visible { outline: 3px solid #a03721; outline-offset: 4px; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, figure, p { margin: 0; }
-h1, h2 { line-height: 1.02; letter-spacing: -.052em; text-wrap: balance; }
-h1 { font-size: clamp(2.55rem, 5.2vw, 5.5rem); }
-h2 { font-size: clamp(2rem, 4vw, 3.65rem); }
+h1, h2 { line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; }
+h1 { font-size: clamp(2.15rem, 4.65vw, 4.7rem); }
+h2 { font-size: clamp(1.7rem, 3.65vw, 3.25rem); }
 h3 { font-size: 1.25rem; line-height: 1.2; }
 p, li, dd, dt { line-height: 1.55; }
 .wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
 .top { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
 .bar, nav, .lang, .actions, .section-head, .footer { display: flex; align-items: center; flex-wrap: wrap; }
 .bar { justify-content: space-between; gap: .75rem 1.5rem; min-height: 4.25rem; padding-block: .65rem; }
-.wordmark { font-weight: 850; text-transform: uppercase; text-decoration: none; letter-spacing: -.045em; font-size: 1.3rem; }
+.wordmark { font-weight: 700; text-transform: uppercase; text-decoration: none; letter-spacing: -.045em; font-size: 1.3rem; }
 .wordmark b { color: #a03721; }
 nav { gap: .5rem 1.4rem; }
 nav a { font-size: .9rem; }
@@ -33,9 +33,9 @@ nav a { font-size: .9rem; }
 .lang button { border: 0; background: transparent; padding: .4rem .55rem; cursor: pointer; color: inherit; font: inherit; font-size: .8rem; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3rem, 8vw, 7rem); }
-.lead { margin-top: 1rem; max-width: 58ch; color: var(--muted); font-size: 1.12rem; }
+.lead { margin-top: 1rem; max-width: 58ch; color: var(--muted); font-size: 1rem; line-height: 1.7; }
 .actions { gap: .6rem; margin-top: 1.5rem; }
-.button { display: inline-block; border: 1px solid currentColor; padding: .75rem 1rem; text-decoration: none; font-weight: 650; }
+.button { overflow-wrap: anywhere; display: inline-block; border: 1px solid currentColor; padding: .75rem 1rem; text-decoration: none; font-weight: 600; }
 .button:hover { text-decoration: underline; }
 .primary { background: var(--accent); color: var(--ink); border-color: var(--ink); }
 .hero-name { margin-bottom: .75rem; }
@@ -43,7 +43,7 @@ nav a { font-size: .9rem; }
 @media (max-width: 45rem) {
   .feature video { max-height: min(60vh, 26rem); }
 }
-.meta { text-transform: uppercase; letter-spacing: .07em; font: 600 .78rem/1.5 ui-monospace, monospace; }
+.meta { text-transform: uppercase; letter-spacing: .07em; font-size: .78rem; font-weight: 600; line-height: 1.5; }
 figcaption { margin-top: .65rem; color: var(--muted); }
 .section { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 5.25rem); }
 [id] { scroll-margin-top: 7rem; }
