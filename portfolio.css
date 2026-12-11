@@ -38,8 +38,11 @@ nav a { font-size: .9rem; }
 .button { display: inline-block; border: 1px solid currentColor; padding: .75rem 1rem; text-decoration: none; font-weight: 650; }
 .button:hover { text-decoration: underline; }
 .primary { background: var(--accent); color: var(--ink); border-color: var(--ink); }
-.feature-media { background: #e0dcd2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: .6rem; padding: .6rem; }
-.feature-media img { width: 100%; }
+.hero-name { margin-bottom: .75rem; }
+.feature video { display: block; width: 100%; aspect-ratio: 4 / 5; max-height: min(65vh, 32rem); object-fit: contain; background: var(--ink); }
+@media (max-width: 45rem) {
+  .feature video { max-height: min(60vh, 26rem); }
+}
 .meta { text-transform: uppercase; letter-spacing: .07em; font: 600 .78rem/1.5 ui-monospace, monospace; }
 figcaption { margin-top: .65rem; color: var(--muted); }
 .section { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 5.25rem); }
