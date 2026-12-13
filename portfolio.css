@@ -26,7 +26,7 @@ p, li, dd, dt { line-height: 1.55; }
 .bar, nav, .lang, .actions, .section-head, .footer { display: flex; align-items: center; flex-wrap: wrap; }
 .bar { justify-content: space-between; gap: .75rem 1.5rem; min-height: 4.25rem; padding-block: .65rem; }
 .brand { display: inline-flex; }
-.brand img { width: clamp(6rem, 12vw, 8.5rem); height: auto; }
+.brand img { width: clamp(8rem, 16vw, 11rem); height: auto; }
 nav { gap: .5rem 1.4rem; }
 nav a { font-size: .9rem; }
 .lang { border: 2px solid currentColor; border-radius: 999px; padding: 2px; gap: 2px; }
