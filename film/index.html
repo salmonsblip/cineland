@@ -11,7 +11,10 @@
 <meta property="og:image" content="https://salmonslab.com/img/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23D9644C'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='18' text-anchor='middle' fill='white'%3ESL%3C/text%3E%3C/svg%3E">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}article.case { scroll-margin-top: 6rem; }
-.brand{display:inline-flex;align-items:center;gap:.45rem}.brand img{width:5.5rem;height:auto;display:block}.brand>span{font-size:.875rem;white-space:nowrap}.lang{border:2px solid currentColor;border-radius:999px}.lang button{border-radius:999px;padding:.35rem .65rem}.lang button:focus-visible{outline-offset:-3px}
+.brand{display:inline-flex}.brand img{width:clamp(6rem,12vw,8.5rem);height:auto;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand img{filter:invert(1)}}
+:root[data-theme="dark"] .brand img{filter:invert(1)}
+.lang{border:2px solid currentColor;border-radius:999px}.lang button{border-radius:999px;padding:.35rem .65rem}.lang button:focus-visible{outline-offset:-3px}
 </style>
 <title>Film portfolio — Salmon’s Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -178,7 +181,7 @@ footer .wrap{padding-block:var(--s4);display:flex;flex-direction:column;gap:var(
 
 <header class="top">
   <div class="wrap">
-    <a class="mark brand" href="../"><img src="../img/salmonslab-logo.png" alt="" width="480" height="190"><span lang="ru">ЦЕХ ЛОСОСЯ</span><span lang="en">SALMON’S LAB</span></a>
+    <a class="mark brand" href="../"><img src="../img/salmonslab-logo.png" alt="Цех Лосося / Salmon’s Lab" width="1584" height="672"></a>
     <nav class="links" aria-label="Sections">
       <a href="#work"><span lang="en">Work</span><span lang="ru">Работы</span></a>
       <a href="#cases"><span lang="en">Cases</span><span lang="ru">Кейсы</span></a>

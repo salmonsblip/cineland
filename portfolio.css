@@ -25,10 +25,8 @@ p, li, dd, dt { line-height: 1.55; }
 .top { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
 .bar, nav, .lang, .actions, .section-head, .footer { display: flex; align-items: center; flex-wrap: wrap; }
 .bar { justify-content: space-between; gap: .75rem 1.5rem; min-height: 4.25rem; padding-block: .65rem; }
-.wordmark { font-weight: 700; text-transform: uppercase; text-decoration: none; letter-spacing: -.045em; font-size: 1.3rem; }
-.brand { display: inline-flex; align-items: center; gap: .55rem; }
-.brand img { width: clamp(4.5rem, 10vw, 7rem); height: auto; }
-.brand > span { font-size: .9rem; white-space: nowrap; }
+.brand { display: inline-flex; }
+.brand img { width: clamp(6rem, 12vw, 8.5rem); height: auto; }
 nav { gap: .5rem 1.4rem; }
 nav a { font-size: .9rem; }
 .lang { border: 2px solid currentColor; border-radius: 999px; padding: 2px; gap: 2px; }
