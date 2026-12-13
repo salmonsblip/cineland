@@ -229,6 +229,7 @@ figcaption { margin-top: .65rem; color: var(--muted); }
 .about { background: #111214; color: #ecedee; }
 .about-layout {
   display: grid;
+  align-items: center;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: clamp(2rem, 4vw, 4rem);
   padding-block: clamp(2.5rem, 6vw, 5.25rem);
@@ -240,7 +241,7 @@ figcaption { margin-top: .65rem; color: var(--muted); }
   letter-spacing: -.005em;
   text-transform: uppercase;
 }
-@media (max-width: 56rem) {
+@media (max-width: 38rem) {
   .about-layout { grid-template-columns: 1fr; }
   .about .portrait { max-width: 18rem; }
 }
