@@ -234,15 +234,12 @@ figcaption { margin-top: .65rem; color: var(--muted); }
   padding-block: clamp(2.5rem, 6vw, 5.25rem);
 }
 .about .portrait { width: 100%; max-width: 360px; height: auto; aspect-ratio: 4/5; object-fit: cover; }
-.about-text { display: grid; align-content: start; gap: 1rem; font: 1.05rem/1.55 "IBM Plex Sans", system-ui, sans-serif; }
+.about-text { display: grid; align-self: center; gap: 1.15rem; max-width: 64ch; font: clamp(1.05rem, 1.55vw, 1.25rem)/1.55 "IBM Plex Sans", system-ui, sans-serif; }
 .about h2 {
   font: 800 clamp(2.25rem, 5vw, 3.75rem)/.95 "Fira Sans Extra Condensed", "Arial Narrow", sans-serif;
   letter-spacing: -.005em;
   text-transform: uppercase;
 }
-.about .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-top: 1rem; }
-.about .facts div { border-top: 1px solid #44474d; padding-top: .6rem; display: grid; align-content: start; gap: .2rem; }
-.about .mono { font: .75rem/1.55 "IBM Plex Mono", monospace; color: #afb3bb; text-transform: uppercase; letter-spacing: .06em; }
 @media (max-width: 56rem) {
   .about-layout { grid-template-columns: 1fr; }
   .about .portrait { max-width: 18rem; }
