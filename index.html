@@ -92,7 +92,41 @@
   </section>
   <section class="wrap section" id="services">
     <h2><span lang="ru">Услуги и цены</span><span lang="en">Services &amp; rates</span></h2>
-    <p class="lead"><span lang="ru">Цены в долларах США. Выберите услугу, чтобы уточнить стоимость и сроки.</span><span lang="en">Prices in USD. Choose a service to request a quote and timeline.</span></p>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="tin">
+          <stop stop-color="#aa251b"/><stop offset=".18" stop-color="#ff5643"/><stop offset=".46" stop-color="#ff9371"/><stop offset=".72" stop-color="#ff5840"/><stop offset="1" stop-color="#b32c20"/>
+        </linearGradient>
+        <linearGradient id="metal">
+          <stop stop-color="#696173"/><stop offset=".28" stop-color="#fff"/><stop offset=".65" stop-color="#b2aab5"/><stop offset=".87" stop-color="#fff"/><stop offset="1" stop-color="#70697b"/>
+        </linearGradient>
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#11153e"/><stop offset=".54" stop-color="#5542a5"/><stop offset=".85" stop-color="#ff9681"/>
+        </linearGradient>
+        <linearGradient id="ice" x2=".95" y2=".3">
+          <stop stop-color="#68ece1"/><stop offset=".55" stop-color="#9997ff"/><stop offset="1" stop-color="#ff937c"/>
+        </linearGradient>
+        <path id="flash" d="M0 -100L11 -25L66 -66L25 -11L100 0L25 11L66 66L11 25L0 100L-11 25L-66 66L-25 11L-100 0L-25 -11L-66 -66L-11 -25Z"/>
+        <g id="drink">
+          <path fill="url(#metal)" d="M-50 -119H50V119H-50Z"/>
+          <path fill="url(#tin)" d="M-49 -114H49Q49 -108 56 -99V99L49 115H-49L-56 99V-99Q-49 -108 -49 -114"/>
+          <path stroke="#fff" opacity=".45" d="M-50 -116H50M-50 116H50M-44 -99V98"/>
+          <use href="#flash" fill="#ffefae" transform="translate(0 -77) scale(.19)"/>
+          <text transform="translate(20 -2) rotate(-90)" text-anchor="middle" fill="#26132f" font-family="Arial,sans-serif" font-weight="900" font-size="54" textLength="130" lengthAdjust="spacingAndGlyphs">POLAR</text>
+          <text text-anchor="middle" fill="#36182c" font-size="10" y="89" letter-spacing="2">CITRUS</text>
+        </g>
+        <g id="citrus">
+          <circle r="71" fill="#ff8f26"/><circle r="65" fill="#fff3ba"/><circle r="59" fill="#ffc143"/>
+          <path stroke="#fff3ba" stroke-width="4" d="M-61 0H61M0 -61V61M-43 -43L43 43M43 -43L-43 43"/>
+          <circle r="7" fill="#fff3ba"/>
+        </g>
+        <g id="ad-still">
+          <rect width="600" height="360" fill="#ffad87"/>
+          <circle cx="300" cy="180" r="152" fill="#ffdd9c"/>
+          <use href="#drink" transform="translate(300 180) rotate(12) scale(1.17)"/>
+        </g>
+      </defs>
+    </svg>
     <div class="rates">
       <article class="service">
         <h3><span lang="ru">Рекламный ролик</span><span lang="en">Video ad</span></h3>
@@ -105,6 +139,16 @@
         </ul>
         <p class="estimate"><span lang="ru">На цену влияют сложность сцен, озвучка и объём готовых материалов.</span><span lang="en">Cost depends on scene complexity, voiceover and available assets.</span></p>
         <a class="button" href="quote/?service=ad"><span lang="ru">Запросить смету</span><span lang="en">Request a quote</span> →</a>
+        <svg class="sample" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
+        <rect width="600" height="360" fill="#ffaf89"/>
+        <circle cx="300" cy="179" r="153" fill="#ffe2a6"/>
+        <path fill="#ed6043" d="M0 316L600 264V360H0Z"/>
+        <ellipse cx="323" cy="319" rx="114" ry="10" fill="#a02a2e" opacity=".5"/>
+        <g class="spin-demo"><use href="#citrus" transform="translate(143 103) rotate(14)"/></g>
+        <g class="spin-demo"><use href="#citrus" transform="translate(443 261) rotate(-18) scale(1.18)"/></g>
+        <g class="lift-demo"><use href="#drink" transform="translate(300 173) rotate(13) scale(1.17)"/></g>
+        <g fill="#fffbe0" class="pop-demo"><use href="#flash" transform="translate(449 94) scale(.44)"/><use href="#flash" transform="translate(109 238) scale(.24)"/></g>
+        </svg>
       </article>
       <article class="service">
         <h3><span lang="ru">Моушен-дизайн</span><span lang="en">Motion design</span></h3>
@@ -117,6 +161,16 @@
         </ul>
         <p class="estimate"><span lang="ru">Для оценки нужны макет или референс, длительность и число сцен.</span><span lang="en">Share artwork or a reference, duration and scene count for a quote.</span></p>
         <a class="button" href="quote/?service=motion"><span lang="ru">Запросить смету</span><span lang="en">Request a quote</span> →</a>
+        <svg class="sample" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
+        <rect width="600" height="360" fill="#161c39"/>
+        <g fill="url(#ice)" class="spin-demo"><use href="#flash" transform="translate(300 111) scale(.74)"/></g>
+        <g text-anchor="middle" font-family="Arial,sans-serif" font-size="111" font-weight="900" letter-spacing="-5">
+          <text class="lift-demo" x="300" y="260" fill="#fff9ee">POLAR</text>
+          <g fill="none" stroke="url(#ice)" stroke-width="2" class="echo-demo">
+            <text x="300" y="277">POLAR</text><text x="300" y="294">POLAR</text>
+          </g>
+        </g>
+        </svg>
       </article>
       <article class="service">
         <h3><span lang="ru">AI-видео</span><span lang="en">AI video</span></h3>
@@ -129,20 +183,46 @@
         </ul>
         <p class="estimate"><span lang="ru">Смета зависит от числа сцен и того, как точно нужно воспроизвести продукт или персонажа.</span><span lang="en">Pricing depends on the shot count and how closely a product or character must match.</span></p>
         <a class="button" href="quote/?service=ai"><span lang="ru">Запросить смету</span><span lang="en">Request a quote</span> →</a>
+        <svg class="sample" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
+        <rect width="600" height="360" fill="url(#sky)"/>
+        <g fill="#fff5c3"><circle cx="31" cy="17" r="2"/><circle cx="210" cy="48" r="1"/><circle cx="389" cy="141" r="1"/><circle cx="568" cy="63" r="1"/><circle cx="147" cy="47" r="2"/><circle cx="326" cy="93" r="1"/><circle cx="505" cy="201" r="1"/><circle cx="84" cy="138" r="1"/><circle cx="263" cy="137" r="2"/><circle cx="442" cy="198" r="1"/><circle cx="21" cy="88" r="1"/><circle cx="200" cy="40" r="1"/><circle cx="379" cy="54" r="2"/><circle cx="558" cy="130" r="1"/><circle cx="137" cy="35" r="1"/><circle cx="316" cy="2" r="1"/><circle cx="495" cy="31" r="2"/><circle cx="74" cy="122" r="1"/><circle cx="253" cy="42" r="1"/><circle cx="432" cy="24" r="1"/><circle cx="11" cy="68" r="2"/><circle cx="190" cy="174" r="1"/><circle cx="369" cy="109" r="1"/><circle cx="548" cy="106" r="1"/><circle cx="127" cy="165" r="2"/><circle cx="306" cy="53" r="1"/><circle cx="485" cy="3" r="1"/><circle cx="64" cy="15" r="1"/><circle cx="243" cy="89" r="2"/><circle cx="422" cy="225" r="1"/><circle cx="1" cy="190" r="1"/><circle cx="180" cy="217" r="1"/><circle cx="359" cy="73" r="2"/><circle cx="538" cy="224" r="1"/><circle cx="117" cy="204" r="1"/><circle cx="296" cy="13" r="1"/><circle cx="475" cy="117" r="2"/><circle cx="54" cy="50" r="1"/><circle cx="233" cy="45" r="1"/><circle cx="412" cy="102" r="1"/><circle cx="591" cy="221" r="2"/><circle cx="170" cy="169" r="1"/></g>
+        <circle cx="300" cy="178" r="131" fill="#ffebc1"/>
+        <path fill="#8762a4" d="M0 176L122 248L188 211L305 268L455 205L600 241V360H0Z"/>
+        <g class="lift-demo">
+          <g transform="translate(300 159) rotate(-19)">
+            <ellipse rx="213" ry="40" fill="none" stroke="#ffd7a3" stroke-width="3"/>
+            <use href="#drink" transform="rotate(39)"/>
+            <path d="M-213 0A213 40 0 0 0 213 0" fill="none" stroke="#fff2b9" stroke-width="6"/>
+            <circle cx="-137" cy="31" r="11" fill="#ff6949"/>
+          </g>
+        </g>
+        <path fill="#39346a" d="M0 189L140 275L238 291L362 304L486 232L522 247L600 160V360H0Z"/>
+        <path fill="#131830" d="M0 211L139 304L261 339L425 302L600 224V360H0Z"/>
+        <g class="pop-demo" fill="white"><use href="#flash" transform="translate(119 86) scale(.25)"/><use href="#flash" transform="translate(482 170) scale(.18)"/></g>
+        </svg>
       </article>
     </div>
     <h3><span lang="ru">Версии и пакеты</span><span lang="en">Versions and packages</span></h3>
     <a class="rate" href="quote/?service=resize">
       <div><span lang="ru">Адаптация ролика</span><span lang="en">Video resize</span><small><span lang="ru">Одна версия под другое соотношение сторон</span><span lang="en">One additional aspect ratio</span></small></div>
       <strong><span lang="ru">$50–150</span><span lang="en">$50–150</span> →</strong>
+      <svg class="sample" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
+        <g class="lift-demo"><use href="#ad-still" transform="translate(0 76) scale(.57)"/><rect x="390" width="202" height="360" fill="#ffb38b"/><use href="#drink" transform="translate(491 180) rotate(12) scale(1.2)"/></g>
+      </svg>
     </a>
     <a class="rate" href="quote/?service=localize">
       <div><span lang="ru">Локализация ролика</span><span lang="en">Video localization</span><small><span lang="ru">Замена текста на одном языке по готовому переводу</span><span lang="en">One language using a supplied translation</span></small></div>
       <strong><span lang="ru">$30–80</span><span lang="en">$30–80</span> →</strong>
+      <svg class="sample" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
+        <rect width="600" height="360" fill="#191f3e"/><g text-anchor="middle" font-weight="700" font-size="90"><text x="300" y="146" fill="#ffb598">ЦИТРУС</text><text class="lift-demo" x="300" y="262" fill="#89e5de">CITRUS</text></g>
+      </svg>
     </a>
     <a class="rate" href="quote/?service=campaign">
       <div><span lang="ru">Пакет кампании</span><span lang="en">Campaign package</span><small><span lang="ru">Основной ролик, короткие версии и адаптации</span><span lang="en">Hero video, cutdowns and format adaptations</span></small></div>
       <strong><span lang="ru">По смете</span><span lang="en">On request</span> →</strong>
+      <svg class="sample" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
+        <use href="#ad-still" transform="translate(6 18) scale(.84)"/><g class="lift-demo"><rect x="378" y="30" width="186" height="322" stroke="#f1efea" stroke-width="14" fill="#191f3e"/><use href="#drink" transform="translate(470 190) rotate(14)"/></g>
+      </svg>
     </a>
     <p class="lead"><span lang="ru">До старта согласуем сроки, порядок оплаты, число раундов правок и передачу исходников.</span><span lang="en">Before we start, we agree on timing, payment, revision rounds and source files.</span></p>
     <a class="consult" href="quote/?service=unsure"><span lang="ru">Помогите выбрать формат</span><span lang="en">Help me choose a format</span> →</a>

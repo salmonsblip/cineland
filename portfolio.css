@@ -165,31 +165,32 @@ figcaption { margin-top: .65rem; color: var(--muted); }
 .koritsa-card .button:is(:hover, :focus-visible) { background: #fffaf1; color: #0c1322; }
 .rates {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin: 1.75rem 0 2.5rem;
 }
 .service {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46%;
+  column-gap: 4%;
+  align-items: center;
   padding: clamp(1rem, 2vw, 1.6rem);
   border: 2px solid var(--ink);
   border-radius: 1.25rem;
 }
 .service:first-child { background: #ffded4; }
-.service strong { margin-top: 1rem; font-size: clamp(1.45rem, 2.4vw, 2rem); }
+.service > :where(:not(.sample)) { grid-column: 1; }
+.service strong { margin: .55rem 0; font-size: clamp(1.45rem, 2.4vw, 2rem); }
 .service p, .service li { font-size: .92rem; }
 .service ul { padding: 1rem 0 0 1.2rem; border-top: 1px solid currentColor; }
 .service li + li { margin-top: .55rem; }
 .service .estimate { color: var(--muted); margin: auto 0 1.25rem; }
-.service .button { text-align: center; }
+.service .button { justify-self: start; text-align: center; }
 .service .button:hover, .service .button:focus-visible { background: var(--ink); color: var(--paper); }
 .rate {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto clamp(7rem, 11vw, 9rem);
+  column-gap: 2rem;
   align-items: center;
-  gap: .5rem;
   border-bottom: 1px solid var(--line);
   padding-block: 1rem;
   font-weight: 700;
@@ -198,8 +199,30 @@ figcaption { margin-top: .65rem; color: var(--muted); }
 .rate:hover strong { text-decoration: underline; }
 .rate small, .quote small { display: block; color: var(--muted); font-weight: 400; }
 .consult { display: inline-block; margin-top: 1rem; }
-@media (max-width: 59rem) {
-  .rates { grid-template-columns: 1fr; }
+.sample { width: 100%; display: block; border-radius: .55rem; }
+.service .sample { grid-area: 1 / 2 / 7 / 3; border-radius: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .sample g { transform-box: fill-box; transform-origin: center; }
+  :is(.service, .rate):is(:hover, :focus-within, :active) .sample {
+    --demo: 1.8s cubic-bezier(.33,0,.2,1) both;
+  }
+  .spin-demo { animation: var(--demo, none) demo-turn; }
+  .lift-demo { animation: var(--demo, none) demo-lift; }
+  .pop-demo { animation: var(--demo, none) demo-pop; }
+  .echo-demo { animation: var(--demo, none) demo-echo; }
+}
+@keyframes demo-turn { to { transform: rotate(180deg); } }
+@keyframes demo-lift { 45% { transform: translateY(-14px) rotate(-5deg); } }
+@keyframes demo-pop { 35% { transform: scale(.85); opacity: .25; } 70% { transform: scale(1.12); } }
+@keyframes demo-echo { 45% { transform: translateY(28px); opacity: .5; } }
+@media (max-width: 45rem) {
+  .service { grid-template-columns: minmax(0, 1fr) 40%; column-gap: .6rem; }
+  .service .sample { grid-area: 1 / 2 / 3 / 3; border-radius: .5rem; }
+  .service > :is(p, ul, a) { grid-column: 1 / -1; }
+  .service h3 { font-size: clamp(1rem, 4vw, 1.25rem); }
+  .service strong { font-size: clamp(1rem, 4.5vw, 1.45rem); }
+  .rate { grid-template-columns: minmax(0, 1fr) 29%; gap: .4rem .8rem; }
+  .rate .sample { grid-area: 1 / 2 / 3 / 3; }
 }
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; padding-left: 1.25rem; margin-bottom: 0; }
 .steps li { padding-right: .55rem; }
