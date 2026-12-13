@@ -18,7 +18,7 @@ img { display: block; max-width: 100%; }
 h1, h2, h3, figure, p { margin: 0; }
 h1, h2 { line-height: 1.02; letter-spacing: -.045em; text-wrap: balance; }
 h1 { font-size: clamp(2.15rem, 4.65vw, 4.7rem); }
-h2 { font-size: clamp(1.7rem, 3.65vw, 3.25rem); }
+h2, .hero h1 { font-size: clamp(1.7rem, 3.65vw, 3.25rem); }
 h3 { font-size: 1.25rem; line-height: 1.2; }
 p, li, dd, dt { line-height: 1.55; }
 .wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
@@ -33,13 +33,7 @@ nav a { font-size: .9rem; }
 .lang button { border: 0; border-radius: 999px; background: transparent; padding: .4rem .55rem; cursor: pointer; color: inherit; font: inherit; font-size: .8rem; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .hero { padding-block: clamp(2rem, 3.5vw, 3.5rem); }
-.hero h1 { font-size: clamp(1.7rem, 3.8vw, 3.3rem); }
-.hero h2 {
-  margin: 1.75rem 0 1rem;
-  font-size: 1.15rem;
-  letter-spacing: normal;
-  font-weight: 500;
-}
+.hero h1 { margin-bottom: 1.4rem; }
 .task-links {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -128,15 +122,12 @@ nav a { font-size: .9rem; }
   .top .bar { gap: .55rem; }
   .top nav { justify-content: space-between; gap: .4rem; }
   .top nav a { font-size: clamp(.65rem, 2.7vw, .875rem); }
-  .hero .actions { gap: .5rem; }
-  .hero .button { font-size: .85rem; padding-inline: .7rem; }
 }
 .lead { margin-top: 1rem; max-width: 58ch; color: var(--muted); font-size: 1rem; line-height: 1.7; }
 .actions { gap: .6rem; margin-top: 1.5rem; }
 .button { overflow-wrap: anywhere; display: inline-block; border: 2px solid currentColor; border-radius: .9rem; padding: .7rem 1rem; text-decoration: none; font-weight: 600; }
 .button:hover { text-decoration: underline; }
 .primary { background: var(--accent); color: var(--ink); border-color: var(--ink); }
-.hero-name { margin-bottom: .75rem; }
 .meta { text-transform: uppercase; letter-spacing: .07em; font-size: .78rem; font-weight: 600; line-height: 1.5; }
 figcaption { margin-top: .65rem; color: var(--muted); }
 .section { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 5.25rem); }
