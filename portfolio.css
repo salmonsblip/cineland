@@ -79,11 +79,44 @@ figcaption { margin-top: .65rem; color: var(--muted); }
 .koritsa-card { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem; align-items: end; background: #ebc2af; padding: clamp(1.25rem, 4vw, 3.5rem); }
 .koritsa-card .meta { margin-bottom: .7rem; }
 .koritsa-card .button { margin-top: 1rem; }
-.rates { margin: 1.6rem 0; border-top: 1px solid var(--line); }
-.rate { display: flex; justify-content: space-between; gap: .85rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
-.rate dt { font-weight: 700; }
-.rate dd { margin: 0; text-align: right; white-space: nowrap; font-weight: 700; }
-.rate small { display: block; font-size: .95rem; font-weight: 400; color: var(--muted); }
+.rates {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.75rem 0 2.5rem;
+}
+.service {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  border: 2px solid var(--ink);
+  border-radius: 1.25rem;
+}
+.service:first-child { background: #ffded4; }
+.service strong { margin-top: 1rem; font-size: clamp(1.45rem, 2.4vw, 2rem); }
+.service p, .service li { font-size: .92rem; }
+.service ul { padding: 1rem 0 0 1.2rem; border-top: 1px solid currentColor; }
+.service li + li { margin-top: .55rem; }
+.service .estimate { color: var(--muted); margin: auto 0 1.25rem; }
+.service .button { text-align: center; }
+.service .button:hover, .service .button:focus-visible { background: var(--ink); color: var(--paper); }
+.rate {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  border-bottom: 1px solid var(--line);
+  padding-block: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.rate:hover strong { text-decoration: underline; }
+.rate small, .quote small { display: block; color: var(--muted); font-weight: 400; }
+.consult { display: inline-block; margin-top: 1rem; }
+@media (max-width: 59rem) {
+  .rates { grid-template-columns: 1fr; }
+}
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; padding-left: 1.25rem; margin-bottom: 0; }
 .steps li { padding-right: .55rem; }
 .about { display: flex; gap: 1.5rem; align-items: center; }
@@ -105,7 +138,6 @@ figcaption { margin-top: .65rem; color: var(--muted); }
 @media (max-width: 25rem) {
   .project-grid { grid-template-columns: 1fr; }
   .about { align-items: flex-start; flex-direction: column; }
-  .rate dd { white-space: normal; }
 }
 
 .quote { max-width: 48rem; border-top: 0; }

@@ -15,16 +15,23 @@
 <body>
 <header class="top"><div class="wrap bar"><a class="wordmark brand" href="../"><img src="../img/salmonslab-logo.png" alt="Цех Лосося / Salmon’s Lab" width="1584" height="672"></a><div class="lang" aria-label="Language"><button type="button" data-set-lang="ru" aria-pressed="true">RU</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div></div></header>
 <main class="wrap section quote">
-  <a href="../">← <span lang="ru">На главную</span><span lang="en">Back to home</span></a>
+  <a href="../#services">← <span lang="ru">Услуги и цены</span><span lang="en">Services &amp; rates</span></a>
   <h1><span lang="ru">Запрос на ролик</span><span lang="en">Request a video quote</span></h1>
   <p class="lead"><span lang="ru">Выберите параметры ролика. Форма соберёт текст запроса, который можно отправить по почте или скопировать в Telegram.</span><span lang="en">Choose your video specs. The form drafts a request you can send by email or copy into Telegram.</span></p>
   <form id="quote-form">
-      <fieldset><legend><span lang="ru">Что нужно сделать</span><span lang="en">What do you need?</span></legend><div class="options">
+      <fieldset><legend><span lang="ru">Что нужно сделать</span><span lang="en">Service</span></legend><div class="options">
         <label class="choice"><input type="radio" name="type" value="ad" required><span><span lang="ru">Рекламный ролик</span><span lang="en">Video ad</span></span></label>
-        <label class="choice"><input type="radio" name="type" value="motion"><span><span lang="ru">Моушен-графика</span><span lang="en">Motion graphics</span></span></label>
+        <label class="choice"><input type="radio" name="type" value="motion"><span><span lang="ru">Моушен-дизайн</span><span lang="en">Motion design</span></span></label>
         <label class="choice"><input type="radio" name="type" value="ai"><span><span lang="ru">AI-видео</span><span lang="en">AI video</span></span></label>
+        <label class="choice"><input type="radio" name="type" value="resize"><span><span lang="ru">Адаптация ролика</span><span lang="en">Video resize</span></span></label>
+        <label class="choice"><input type="radio" name="type" value="localize"><span><span lang="ru">Локализация ролика</span><span lang="en">Video localization</span></span></label>
+        <label class="choice"><input type="radio" name="type" value="campaign"><span><span lang="ru">Пакет кампании</span><span lang="en">Campaign package</span></span></label>
         <label class="choice"><input type="radio" name="type" value="unsure"><span><span lang="ru">Нужна консультация</span><span lang="en">Help me decide</span></span></label>
       </div></fieldset>
+      <div class="quote-fields">
+        <label><span lang="ru">Где покажете ролик?</span><span lang="en">Where will it run?</span><input type="text" name="channel" maxlength="160"></label>
+        <label><span lang="ru">Что должен сделать зритель?</span><span lang="en">What should viewers do?</span><input type="text" name="goal" maxlength="200"></label>
+      </div>
       <fieldset><legend><span lang="ru">Длительность</span><span lang="en">Duration</span></legend><div class="options">
         <label class="choice"><input type="radio" name="duration" value="short" required><span><span lang="ru">До 15 сек.</span><span lang="en">Up to 15 sec</span></span></label>
         <label class="choice"><input type="radio" name="duration" value="medium"><span><span lang="ru">15–30 сек.</span><span lang="en">15–30 sec</span></span></label>
@@ -48,7 +55,8 @@
         <label><span lang="ru">Дедлайн (если известен)</span><span lang="en">Deadline (if known)</span><input type="date" name="deadline"></label>
         <label><span lang="ru">Ориентир по бюджету</span><span lang="en">Budget range</span><input type="text" name="budget" maxlength="80"></label>
       </div>
-      <label><span lang="ru">Задача, ссылки на материалы и референсы</span><span lang="en">Brief, assets and reference links</span><textarea name="details" rows="4" maxlength="2000"></textarea></label>
+      <label><span lang="ru">Задача, ссылки на материалы и референсы</span><span lang="en">Brief, assets and reference links</span>
+        <small><span lang="ru">Для адаптаций укажите нужные размеры, для локализации — языки.</span><span lang="en">Include target sizes for adaptations and languages for localization.</span></small><textarea name="details" rows="4" maxlength="2000"></textarea></label>
       <div class="actions"><button type="submit" class="button primary"><span lang="ru">Собрать запрос</span><span lang="en">Prepare request</span></button></div>
   </form>
   <section id="quote-result" hidden>

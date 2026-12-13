@@ -2,21 +2,26 @@ const form = document.getElementById("quote-form");
 const result = document.getElementById("quote-result");
 const message = document.getElementById("quote-message");
 const email = document.getElementById("quote-email");
-const status = document.getElementById("quote-status");
+const copyStatus = document.getElementById("quote-status");
 const labels = {
-  ru: { subject: "Запрос коммерческого предложения на ролик", deadline: "Дедлайн", budget: "Бюджет", details: "Задача и материалы" },
-  en: { subject: "Video quote request", deadline: "Deadline", budget: "Budget", details: "Brief and materials" },
+  ru: { subject: "Запрос коммерческого предложения на ролик", channel: "Площадки", goal: "Цель", deadline: "Дедлайн", budget: "Бюджет", details: "Задача и материалы" },
+  en: { subject: "Video quote request", channel: "Channels", goal: "Goal", deadline: "Deadline", budget: "Budget", details: "Brief and materials" },
 };
-const language = () => document.documentElement.lang === "en" ? "en" : "ru";
+const currentLanguage = () => document.documentElement.lang === "en" ? "en" : "ru";
+
+const requestedService = new URLSearchParams(location.search).get("service");
+for (const option of form.querySelectorAll('input[name="type"]')) {
+  if (option.value === requestedService) option.checked = true;
+}
 
 function updateEmail() {
-  email.href = "mailto:salmonslab@gmail.com?subject=" + encodeURIComponent(labels[language()].subject)
+  email.href = "mailto:salmonslab@gmail.com?subject=" + encodeURIComponent(labels[currentLanguage()].subject)
     + "&body=" + encodeURIComponent(message.value);
 }
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
-  const lang = language();
+  const lang = currentLanguage();
   const copy = labels[lang];
   const data = new FormData(form);
   const items = Array.from(form.querySelectorAll("input[type=radio]:checked"), (input) => {
@@ -24,13 +29,13 @@ form.addEventListener("submit", (event) => {
     const value = input.closest("label").querySelector("[lang=" + lang + "]").textContent;
     return group + ": " + value;
   });
-  for (const name of ["deadline", "budget", "details"]) {
+  for (const name of ["channel", "goal", "deadline", "budget", "details"]) {
     const value = String(data.get(name) || "").trim();
     if (value) items.push(copy[name] + ": " + value);
   }
   message.value = copy.subject + "\n\n" + items.join("\n");
   updateEmail();
-  status.textContent = "";
+  copyStatus.textContent = "";
   result.hidden = false;
   result.querySelector("h2").focus();
 });
@@ -42,10 +47,10 @@ new MutationObserver(updateEmail).observe(document.documentElement, { attributeF
 document.getElementById("quote-copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(message.value);
-    status.textContent = language() === "ru" ? "Запрос скопирован." : "Request copied.";
+    copyStatus.textContent = currentLanguage() === "ru" ? "Запрос скопирован." : "Request copied.";
   } catch {
     message.focus();
     message.select();
-    status.textContent = language() === "ru" ? "Текст выделен. Нажмите Ctrl+C, чтобы скопировать." : "Text selected. Press Ctrl+C to copy.";
+    copyStatus.textContent = currentLanguage() === "ru" ? "Текст выделен. Нажмите Ctrl+C, чтобы скопировать." : "Text selected. Press Ctrl+C to copy.";
   }
 });
