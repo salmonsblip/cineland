@@ -32,6 +32,32 @@ nav a { font-size: .9rem; }
 .lang { border: 2px solid currentColor; border-radius: 999px; padding: 2px; gap: 2px; }
 .lang button { border: 0; border-radius: 999px; background: transparent; padding: .4rem .55rem; cursor: pointer; color: inherit; font: inherit; font-size: .8rem; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.tasks {
+  margin-top: clamp(1.25rem, 3vw, 2.5rem);
+  border: 2px solid var(--ink);
+  border-radius: 1.25rem;
+  background: #ffded4;
+  overflow: hidden;
+}
+.tasks h2 {
+  padding: 1rem 1.35rem;
+  background: var(--accent);
+  font-size: clamp(1.35rem, 2.25vw, 2rem);
+  border-bottom: 2px solid var(--ink);
+}
+.task-links { display: grid; grid-template-columns: repeat(3, 1fr); }
+.task-links a { padding: 1.2rem 1.35rem; text-decoration: none; }
+.task-links a + a { border-left: 2px solid var(--ink); }
+.task-links strong { display: flex; justify-content: space-between; gap: .5rem; font-size: 1.1rem; }
+.task-links p { margin-top: .5rem; font-size: .92rem; }
+.task-links a:hover, .task-links a:focus-visible { background: var(--paper); outline-offset: -4px; }
+.task-links a:hover strong { text-decoration: underline; }
+@media (max-width: 56rem) {
+  .task-links { grid-template-columns: 1fr; }
+  .task-links a { padding: .9rem 1rem; }
+  .task-links a + a { border-left: 0; border-top: 1px solid var(--ink); }
+  .task-links p { margin-top: .25rem; }
+}
 .hero { padding-block: clamp(2rem, 3.5vw, 3.5rem); }
 .hero h1 { font-size: clamp(1.7rem, 3.8vw, 3.3rem); }
 .hero .lead { max-width: 76ch; }
