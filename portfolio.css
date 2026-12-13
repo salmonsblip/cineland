@@ -32,35 +32,69 @@ nav a { font-size: .9rem; }
 .lang { border: 2px solid currentColor; border-radius: 999px; padding: 2px; gap: 2px; }
 .lang button { border: 0; border-radius: 999px; background: transparent; padding: .4rem .55rem; cursor: pointer; color: inherit; font: inherit; font-size: .8rem; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.tasks {
-  margin-top: clamp(1.25rem, 3vw, 2.5rem);
-  border: 2px solid var(--ink);
-  border-radius: 1.25rem;
-  background: #ffded4;
-  overflow: hidden;
-}
-.tasks h2 {
-  padding: 1rem 1.35rem;
-  background: var(--accent);
-  font-size: clamp(1.35rem, 2.25vw, 2rem);
-  border-bottom: 2px solid var(--ink);
-}
-.task-links { display: grid; grid-template-columns: repeat(3, 1fr); }
-.task-links a { padding: 1.2rem 1.35rem; text-decoration: none; }
-.task-links a + a { border-left: 2px solid var(--ink); }
-.task-links strong { display: flex; justify-content: space-between; gap: .5rem; font-size: 1.1rem; }
-.task-links p { margin-top: .5rem; font-size: .92rem; }
-.task-links a:hover, .task-links a:focus-visible { background: var(--paper); outline-offset: -4px; }
-.task-links a:hover strong { text-decoration: underline; }
-@media (max-width: 56rem) {
-  .task-links { grid-template-columns: 1fr; }
-  .task-links a { padding: .9rem 1rem; }
-  .task-links a + a { border-left: 0; border-top: 1px solid var(--ink); }
-  .task-links p { margin-top: .25rem; }
-}
 .hero { padding-block: clamp(2rem, 3.5vw, 3.5rem); }
 .hero h1 { font-size: clamp(1.7rem, 3.8vw, 3.3rem); }
-.hero .lead { max-width: 76ch; }
+.hero h2 {
+  margin: 1.75rem 0 1rem;
+  font-size: 1.15rem;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+.task-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 2px solid var(--ink);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #f9f7f0;
+}
+.task-links a {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  text-decoration: none;
+}
+.task-links a + a { border-left: 2px solid var(--ink); }
+.task-links strong { display: flex; justify-content: space-between; gap: .5rem; font-size: 1.1rem; }
+.task-links p { font-size: .92rem; }
+.task-links a:is(:hover, :focus-visible) { background: #fffdf8; outline-offset: -5px; }
+.task-links a:is(:hover, :focus-visible) strong { text-decoration: underline; }
+
+.aurora-icon {
+  width: clamp(7rem, 11vw, 9.5rem);
+  aspect-ratio: 1;
+  place-self: center;
+  margin-block: 1.25rem;
+  background: linear-gradient(150deg, #72ccbf, #056e75 23%, #172555 39%, #8488e0 53%, #fc8f79 69%, #194787 83%, #50d7bb);
+  background-size: 180% 160%;
+  background-position: 35% 45%;
+  mask-image: repeating-linear-gradient(90deg, black 0 3px, transparent 3px 4.5px);
+}
+.launch {
+  clip-path: polygon(16% 12%, 88% 12%, 88% 84%, 68% 84%, 68% 46%, 23% 91%, 9% 77%, 54% 32%, 16% 32%);
+}
+.layers {
+  clip-path: polygon(50% 4%, 98% 28%, 50% 52%, 2% 28%, 50% 4%,
+    50% 60%, 87% 41.5%, 98% 47%, 50% 71%, 2% 47%, 13% 41.5%, 50% 60%,
+    50% 79%, 87% 60.5%, 98% 66%, 50% 90%, 2% 66%, 13% 60.5%, 50% 79%);
+  background-position: 10% 70%;
+}
+.spark {
+  clip-path: polygon(50% 0, 57% 33%, 82% 18%, 67% 43%, 100% 50%, 67% 57%, 82% 82%, 57% 67%, 50% 100%, 43% 67%, 18% 82%, 33% 57%, 0 50%, 33% 43%, 18% 18%, 43% 33%);
+  background-position: 85% 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aurora-icon { transition: background-position .75s ease, transform .55s ease; }
+  .task-links a:is(:hover, :focus-visible) .aurora-icon { background-position: 100% 100%; }
+  .task-links a:is(:hover, :focus-visible) .launch { transform: translate(6%, -6%); }
+  .task-links a:is(:hover, :focus-visible) .layers { transform: scaleY(1.15); }
+  .task-links a:is(:hover, :focus-visible) .spark { transform: rotate(45deg); }
+}
+@media (max-width: 56rem) {
+  .task-links { grid-template-columns: 1fr; }
+  .task-links a + a { border-left: 0; border-top: 1px solid var(--ink); }
+  .aurora-icon { width: 6rem; margin-block: .8rem; }
+}
 .polar { position: relative; background: #f9f7f0; }
 .polar video { display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; }
 #polar-toggle {
