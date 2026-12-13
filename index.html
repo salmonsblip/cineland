@@ -25,6 +25,13 @@
   </div>
 </header>
 <main id="top">
+  <div class="polar">
+    <video id="polar-video" muted loop playsinline preload="none" poster="img/polar.webp" aria-hidden="true"></video>
+    <button id="polar-toggle" type="button" hidden>
+      <span lang="ru">Воспроизвести</span><span lang="en">Play</span>
+    </button>
+  </div>
+  <script src="polar.js" defer></script>
   <section class="wrap hero">
     <div>
       <p class="meta hero-name"><span lang="ru">Влад Лосось</span><span lang="en">Vlad Salmon</span></p>
@@ -35,13 +42,6 @@
         <a class="button" href="#work"><span lang="ru">Смотреть работы</span><span lang="en">See the work</span></a>
       </div>
     </div>
-    <figure class="feature">
-      <video controls playsinline preload="none" poster="img/posters/coffeeandcigarettes.jpg" aria-describedby="hero-video-caption">
-        <source src="video/coffee-reel.mp4" type="video/mp4">
-        <a href="video/coffee-reel.mp4"><span lang="ru">Открыть ролик</span><span lang="en">Open the video</span></a>
-      </video>
-      <figcaption class="meta" id="hero-video-caption"><span lang="ru">«Кофе и сигареты» · вертикальный ролик для ИНОЕКИНО</span><span lang="en">Coffee and Cigarettes · vertical promo for Inoekino</span></figcaption>
-    </figure>
   </section>
   <section class="wrap section" id="work">
     <div class="section-head"><h2 id="cases"><span lang="ru">Избранные работы</span><span lang="en">Selected work</span></h2><a href="film/"><span lang="ru">Кинопортфолио</span><span lang="en">Film portfolio</span> →</a></div>

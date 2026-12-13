@@ -34,17 +34,39 @@ nav a { font-size: .9rem; }
 .lang { border: 2px solid currentColor; border-radius: 999px; padding: 2px; gap: 2px; }
 .lang button { border: 0; border-radius: 999px; background: transparent; padding: .4rem .55rem; cursor: pointer; color: inherit; font: inherit; font-size: .8rem; }
 .lang button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3rem, 8vw, 7rem); }
+.hero { padding-block: clamp(2rem, 3.5vw, 3.5rem); }
+.hero h1 { font-size: clamp(1.7rem, 3.8vw, 3.3rem); }
+.hero .lead { max-width: 76ch; }
+.polar { position: relative; background: #f9f7f0; }
+.polar video { display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; }
+#polar-toggle {
+  position: absolute;
+  right: 1rem;
+  bottom: .75rem;
+  min-height: 2.5rem;
+  padding: .4rem .9rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  color: var(--ink);
+  background: #f9f7f0e6;
+  font: 600 .8rem "IBM Plex Mono", monospace;
+  cursor: pointer;
+}
+@media (max-width: 45rem) {
+  .polar video { aspect-ratio: 32 / 27; }
+  #polar-toggle { right: .6rem; bottom: .5rem; }
+  .top .bar { gap: .55rem; }
+  .top nav { justify-content: space-between; gap: .4rem; }
+  .top nav a { font-size: clamp(.65rem, 2.7vw, .875rem); }
+  .hero .actions { gap: .5rem; }
+  .hero .button { font-size: .85rem; padding-inline: .7rem; }
+}
 .lead { margin-top: 1rem; max-width: 58ch; color: var(--muted); font-size: 1rem; line-height: 1.7; }
 .actions { gap: .6rem; margin-top: 1.5rem; }
 .button { overflow-wrap: anywhere; display: inline-block; border: 2px solid currentColor; border-radius: .9rem; padding: .7rem 1rem; text-decoration: none; font-weight: 600; }
 .button:hover { text-decoration: underline; }
 .primary { background: var(--accent); color: var(--ink); border-color: var(--ink); }
 .hero-name { margin-bottom: .75rem; }
-.feature video { display: block; width: 100%; aspect-ratio: 4 / 5; max-height: min(65vh, 32rem); object-fit: contain; background: var(--ink); }
-@media (max-width: 45rem) {
-  .feature video { max-height: min(60vh, 26rem); }
-}
 .meta { text-transform: uppercase; letter-spacing: .07em; font-size: .78rem; font-weight: 600; line-height: 1.5; }
 figcaption { margin-top: .65rem; color: var(--muted); }
 .section { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 5.25rem); }
@@ -77,7 +99,7 @@ figcaption { margin-top: .65rem; color: var(--muted); }
 .holding h1 { margin-top: .75rem; }
 .holding .button { margin-top: 1.5rem; }
 @media (max-width: 45rem) {
-  .hero, .koritsa-card { grid-template-columns: 1fr; }
+  .koritsa-card { grid-template-columns: 1fr; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   nav { order: 1; width: 100%; }
