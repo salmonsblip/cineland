@@ -8,30 +8,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800&amp;family=IBM+Plex+Sans:wght@400&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="portfolio.css?v=polar2">
   <script src="language.js" defer></script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap bar">
-    <a class="wordmark brand" href="#top"><img src="img/salmonslab-logo.png" alt="Цех Лосося / Salmon’s Lab" width="1584" height="672"></a>
-    <nav>
-      <a href="quote/"><span lang="ru">Заказать ролик</span><span lang="en">Order a video</span></a>
-      <a href="#work"><span lang="ru">Работы</span><span lang="en">Work</span></a>
-      <a href="#services"><span lang="ru">Услуги и цены</span><span lang="en">Services &amp; rates</span></a>
-      <a href="#contact"><span lang="ru">Контакт</span><span lang="en">Contact</span></a>
-    </nav>
-    <div class="lang" aria-label="Language"><button type="button" data-set-lang="ru" aria-pressed="true">RU</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
-  </div>
-</header>
 <main id="top">
   <div class="polar">
-    <video id="polar-video" muted loop playsinline preload="none" poster="img/polar.webp" aria-hidden="true"></video>
-    <button id="polar-toggle" type="button" hidden>
-      <span lang="ru">Воспроизвести</span><span lang="en">Play</span>
-    </button>
+    <img class="polar-still" src="img/polar-still.webp" alt="" width="1200" height="675" fetchpriority="high">
+    <video id="polar-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="wrap bar">
+      <a class="wordmark brand" href="#top"><img src="img/salmonslab-logo.png" alt="Цех Лосося / Salmon’s Lab" width="1584" height="672"></a>
+      <nav>
+        <a href="quote/"><span lang="ru">Заказать ролик</span><span lang="en">Order a video</span></a>
+        <a href="#work"><span lang="ru">Работы</span><span lang="en">Work</span></a>
+        <a href="#services"><span lang="ru">Услуги и цены</span><span lang="en">Services &amp; rates</span></a>
+        <a href="#contact"><span lang="ru">Контакт</span><span lang="en">Contact</span></a>
+      </nav>
+      <div class="lang" aria-label="Language"><button type="button" data-set-lang="ru" aria-pressed="true">RU</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+    </div>
   </div>
-  <script src="polar.js" defer></script>
+  <script src="polar.js?v=2" defer></script>
   <section class="wrap hero" aria-labelledby="hero-heading">
     <h1 id="hero-heading"><span lang="ru">Что хотите сделать?</span><span lang="en">What’s your goal?</span></h1>
     <div class="task-links">

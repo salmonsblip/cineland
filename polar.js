@@ -1,34 +1,46 @@
 const banner = document.getElementById("polar-video");
-const toggle = document.getElementById("polar-toggle");
 const mobile = matchMedia("(max-width: 45rem)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const connection = navigator.connection;
+let attempt = 0;
+let timeout;
 
-function updateButton() {
-  toggle.querySelector('[lang="ru"]').textContent = banner.paused ? "Смотреть" : "Пауза";
-  toggle.querySelector('[lang="en"]').textContent = banner.paused ? "Play" : "Pause";
+function showStill() {
+  attempt++;
+  clearTimeout(timeout);
+  banner.classList.remove("playing");
+  if (banner.hasAttribute("src")) {
+    banner.removeAttribute("src");
+    banner.load();
+  }
 }
 
-function playBanner() {
-  banner.muted = true;
-  banner.play().catch(updateButton);
-}
+function selectVideo() {
+  showStill();
+  if (reducedMotion.matches || connection?.saveData ||
+      ["slow-2g", "2g", "3g"].includes(connection?.effectiveType)) return;
 
-function selectVideo(shouldPlay) {
+  const current = attempt;
   banner.src = mobile.matches ? "video/polar-mobile.mp4" : "video/polar.mp4";
-  if (shouldPlay) playBanner();
+  banner.muted = true;
+  timeout = setTimeout(showStill, 5000);
+  banner.play().catch(() => {
+    if (current === attempt) showStill();
+  });
 }
 
-banner.addEventListener("playing", updateButton);
-banner.addEventListener("pause", updateButton);
-toggle.addEventListener("click", () => {
-  if (banner.paused) playBanner();
-  else banner.pause();
+banner.addEventListener("playing", () => {
+  if (!banner.hasAttribute("src") || banner.paused) return;
+  clearTimeout(timeout);
+  banner.classList.add("playing");
 });
-mobile.addEventListener("change", () => selectVideo(!banner.paused));
-reducedMotion.addEventListener("change", () => {
-  if (reducedMotion.matches) banner.pause();
+banner.addEventListener("error", showStill);
+banner.addEventListener("waiting", () => {
+  if (!banner.classList.contains("playing")) return;
+  clearTimeout(timeout);
+  timeout = setTimeout(showStill, 3000);
 });
+mobile.addEventListener("change", selectVideo);
+reducedMotion.addEventListener("change", selectVideo);
 
-toggle.hidden = false;
-updateButton();
-selectVideo(!reducedMotion.matches);
+selectVideo();
