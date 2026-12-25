@@ -14,7 +14,7 @@
   <script src="motion.js" defer></script>
   <script src="scenes.js?v=5" defer></script>
   <script defer src="metrika.js"></script>
-  <link rel="stylesheet" href="wg/case.css?v=2">
+  <link rel="stylesheet" href="wg/case.css?v=3">
 </head>
 <body>
 <main id="top">
@@ -25,7 +25,7 @@
       <a class="wordmark brand" href="#top"><img src="img/salmonslab-logo.png" alt="Цех Лосося / Salmon’s Lab" width="1584" height="672"></a>
       <nav>
         <a href="#services"><span lang="ru">Услуги и цены</span><span lang="en">Services &amp; rates</span></a>
-        <a href="#work"><span lang="ru">Работы</span><span lang="en">Work</span></a>
+        <a href="#work"><span lang="ru">Кейсы</span><span lang="en">Cases</span></a>
         <a href="#contact"><span lang="ru">Контакт</span><span lang="en">Contact</span></a>
         <a class="nav-order" href="quote/"><span lang="ru">Заказать ролик</span><span lang="en">Order a video</span></a>
       </nav>
@@ -183,55 +183,45 @@
       </div>
     </div>
   </section>
-  <section class="wg-wide" id="work" aria-labelledby="wg-heading">
-    <div class="wg-image" aria-hidden="true">
-      <img src="wg/steam-hd.webp" alt="" width="2171" height="724" loading="lazy">
-      <!-- Replace the still with the finished banner video here. -->
+  <section id="work" aria-labelledby="cases">
+    <div class="wrap case-intro">
+      <h2 id="cases"><span lang="ru">Кейсы</span><span lang="en">Case studies</span></h2>
+      <nav aria-label="Кейсы / Case studies">
+        <a href="#posters"><span lang="ru">Постеры</span><span lang="en">Posters</span></a>
+        <a href="#wargaming">Wargaming / Lesta</a>
+        <a href="#koritsa"><span lang="ru">Корица</span><span lang="en">Koritsa</span></a>
+      </nav>
     </div>
-    <div class="wrap wg-copy">
-      <p><span lang="ru">Моушен-дизайн</span><span lang="en">Motion design</span>　/　2021–2024</p>
-      <h2 id="wg-heading">Wargaming <span>/</span> Lesta</h2>
-      <a class="button" href="wg/"><span lang="ru">Ознакомиться с кейсом</span><span lang="en">View case study</span> ↗</a>
-    </div>
-  </section>
-  <section class="wrap section" id="posters">
-    <div class="section-head"><h2 id="cases"><span lang="ru">Дизайн постеров</span><span lang="en">Poster design</span></h2><a href="film/"><span lang="ru">Подробнее</span><span lang="en">Learn more</span> →</a></div>
-    <div class="project-grid">
-      <article class="project">
-        <a href="film/#coffee">
-          <span class="poster-frame"><img src="img/posters/coffeeandcigarettes.jpg" alt="" loading="lazy" decoding="async"></span>
-          <h3><span lang="ru">Кофе и сигареты</span><span lang="en">Coffee and Cigarettes</span> <span aria-hidden="true">↗</span></h3>
-        </a>
-        <p><span lang="ru">ИНОЕКИНО · Постер, баннеры и вертикальный ролик</span><span lang="en">Inoekino · Poster, campaign banners and vertical video</span></p>
-      </article>
-      <article class="project">
-        <a href="film/#antonioni">
-          <span class="poster-frame"><img src="img/posters/leclisse.jpg" alt="" loading="lazy" decoding="async"></span>
-          <h3><span lang="ru">Цикл Антониони</span><span lang="en">The Antonioni cycle</span> <span aria-hidden="true">↗</span></h3>
-        </a>
-        <p><span lang="ru">ИНОЕКИНО · Визуальная система для четырёх релизов</span><span lang="en">Inoekino · One visual system for four releases</span></p>
-      </article>
-      <article class="project">
-        <a href="film/#maywin">
-          <span class="poster-frame"><img src="img/posters/masterandmargarita.jpg" alt="" loading="lazy" decoding="async"></span>
-          <h3><span lang="ru">Каталог Maywin Media</span><span lang="en">Maywin Media catalogue</span> <span aria-hidden="true">↗</span></h3>
-        </a>
-        <p><span lang="ru">Оригинальный постер и локализация для шведского проката</span><span lang="en">Original key art and Swedish poster localization</span></p>
-      </article>
-    </div>
-  </section>
-  <section class="wrap section koritsa" aria-labelledby="koritsa-heading">
-    <div class="koritsa-card">
-      <span class="night-view" aria-hidden="true"></span>
-      <div>
-        <p class="meta"><span lang="ru">Концептуальное проектирование</span><span lang="en">Concept design</span></p>
-        <h2 id="koritsa-heading"><span lang="ru">ЖК «Корица»<br>От двора до двери</span><span lang="en">Koritsa<br>From courtyard to doorstep</span></h2>
+    <article id="posters" class="case-band cinema-band">
+      <div class="wrap case-copy">
+        <p class="case-type"><b>01 / 03</b> <span lang="ru">ИНОЕКИНО · Maywin Media</span><span lang="en">Inoekino · Maywin Media</span></p>
+        <h3><span lang="ru">Дизайн постеров</span><span lang="en">Poster design</span></h3>
+        <a class="button" href="film/"><span lang="ru">Кинопортфолио</span><span lang="en">Film portfolio</span> ↗</a>
       </div>
-      <div>
-        <p><span lang="ru">Путь жителя стал основой концепции: от подхода к дому до света и навигации у двери квартиры.</span><span lang="en">The resident’s route shaped the concept, from approaching the building to lighting and wayfinding at the apartment door.</span></p>
-        <a class="button" href="koritsa/"><span lang="ru">Открыть кейс</span><span lang="en">Open the case study</span> →</a>
+      <div class="case-posters">
+        <a href="film/#coffee"><img src="img/posters/coffeeandcigarettes.jpg" alt="Кофе и сигареты / Coffee and Cigarettes" loading="lazy"></a>
+        <a href="film/#antonioni"><img src="img/posters/leclisse.jpg" alt="Цикл Антониони / Antonioni" loading="lazy"></a>
+        <a href="film/#maywin"><img src="img/posters/masterandmargarita.jpg" alt="Мастер и Маргарита / The Master and Margarita" loading="lazy"></a>
       </div>
-    </div>
+    </article>
+    <article id="wargaming" class="case-band wg-wide">
+      <div class="case-art" aria-hidden="true">
+        <img src="wg/panorama.webp" width="2172" height="724" alt="" loading="lazy">
+      </div>
+      <div class="wrap case-copy">
+        <p class="case-type"><b>02 / 03</b> <span lang="ru">Моушен-дизайн</span><span lang="en">Motion design</span></p>
+        <h3>Wargaming / Lesta</h3>
+        <a class="button" href="wg/"><span lang="ru">Ознакомиться с кейсом</span><span lang="en">View case study</span> ↗</a>
+      </div>
+    </article>
+    <article id="koritsa" class="case-band koritsa-card">
+      <div class="case-art night-view" aria-hidden="true"></div>
+      <div class="wrap case-copy">
+        <p class="case-type"><b>03 / 03</b> <span lang="ru">Концептуальное проектирование</span><span lang="en">Concept design</span></p>
+        <h3><span lang="ru">ЖК «Корица»</span><span lang="en">Koritsa</span></h3>
+        <a class="button" href="koritsa/"><span lang="ru">От двора до двери</span><span lang="en">From courtyard to doorstep</span> ↗</a>
+      </div>
+    </article>
   </section>
   <section class="contact" id="contact">
     <span class="aurora-icon spark" aria-hidden="true"></span>
