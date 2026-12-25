@@ -192,7 +192,8 @@ figcaption { margin-top: .65rem; color: var(--muted); }
 .service .button:is(:hover, :focus-visible) { background: var(--accent); color: var(--ink); }
 .rate strong { white-space: nowrap; }
 .rate small { margin-top: .35rem; line-height: 1.4; }
-.service canvas.sample { height:auto; aspect-ratio:5/3; align-self:center; }
+.service picture.sample img { display:block; width:100%; height:auto; }
+.service :is(picture,canvas).sample { height:auto; aspect-ratio:5/3; align-self:center; }
 .service > :where(:not(.sample)) { grid-column: 1; }
 .service strong { margin: .55rem 0; font-size: clamp(1.45rem, 2.4vw, 2rem); }
 .service p, .service li { font-size: .92rem; }

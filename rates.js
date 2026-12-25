@@ -1,6 +1,6 @@
 // Independent price lists, no exchange-rate conversion.
 const studioRates = {
-  ad: {ru: '40 000–120 000 ₽', en: '$400–1,200'},
+  ad: {ru: '10 000–40 000 ₽', en: '$400–1,200'},
   resize: {ru: '5 000–15 000 ₽', en: '$50–150'},
   localize: {ru: '3 000–8 000 ₽', en: '$30–80'}
 };

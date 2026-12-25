@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800&amp;family=IBM+Plex+Sans:wght@400&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="portfolio.css?v=studio4">
+  <link rel="stylesheet" href="portfolio.css?v=studio5">
   <script src="language.js" defer></script>
-  <script src="rates.js" defer></script>
+  <script src="rates.js?v=5" defer></script>
   <script src="motion.js" defer></script>
-  <script src="scenes.js" defer></script>
+  <script src="scenes.js?v=5" defer></script>
 </head>
 <body>
 <main id="top">
@@ -91,7 +91,7 @@
     <div class="rates">
       <article class="service">
         <h3><span lang="ru">Рекламный ролик</span><span lang="en">Video ad</span></h3>
-        <strong><span data-price="ad">40 000–120 000 ₽</span></strong>
+        <strong><span data-price="ad">10 000–40 000 ₽</span></strong>
         <p><span lang="ru">Один ролик, 15–30 секунд</span><span lang="en">One 15–30 second spot</span></p>
         <ul>
           <li><span lang="ru">Идея и раскадровка</span><span lang="en">Concept and storyboard</span></li>
@@ -100,7 +100,10 @@
         </ul>
         <p class="estimate"><span lang="ru">На цену влияют сложность сцен, озвучка и объём готовых материалов.</span><span lang="en">Cost depends on scene complexity, voiceover and available assets.</span></p>
         <a class="button" href="quote/?service=ad"><span lang="ru">Запросить смету</span><span lang="en">Request a quote</span> →</a>
-        <canvas class="sample" width="1080" height="648" data-scene="0" aria-hidden="true"></canvas>
+        <picture class="sample" aria-hidden="true">
+          <source media="(prefers-reduced-motion: no-preference)" srcset="img/salmon-citrus.webp">
+          <img width="600" height="360" loading="lazy" decoding="async" src="img/salmon-citrus-49.webp" alt="">
+        </picture>
       </article>
       <article class="service">
         <h3><span lang="ru">Моушен-дизайн</span><span lang="en">Motion design</span></h3>
@@ -113,7 +116,10 @@
         </ul>
         <p class="estimate"><span lang="ru">Для оценки нужны макет или референс, длительность и число сцен.</span><span lang="en">Share artwork or a reference, duration and scene count for a quote.</span></p>
         <a class="button" href="quote/?service=motion"><span lang="ru">Запросить смету</span><span lang="en">Request a quote</span> →</a>
-        <canvas class="sample" width="1080" height="648" data-scene="1" aria-hidden="true"></canvas>
+        <picture class="sample" aria-hidden="true">
+          <source media="(prefers-reduced-motion: no-preference)" srcset="img/salmon-chrome.webp">
+          <img width="600" height="360" loading="lazy" decoding="async" src="img/salmon-chrome-49.webp" alt="">
+        </picture>
       </article>
       <article class="service">
         <h3><span lang="ru">AI-видео</span><span lang="en">AI video</span></h3>
