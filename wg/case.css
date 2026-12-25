@@ -1,0 +1,27 @@
+.steam-frame { aspect-ratio:2171/441;overflow:hidden;border-radius:1rem;background:#1a2532;position:relative }
+.steam-frame img { position:absolute;width:100%;height:auto;top:50%;transform:translateY(-50.8%);max-width:none }
+.steam-link { display:block;border-radius:1rem }
+.steam-note,.wg-caption {font-size:.875rem;margin-top:1rem;color:var(--muted)}
+.wg-caption,.wg-intro,.wg-entry {display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem}
+.wg-intro{padding:clamp(2rem,6vw,5rem) 0 2rem;align-items:end}
+.wg-intro h1{font-size:clamp(2.1rem,6vw,5rem)}
+.wg-intro p:first-child,.wg-entry small {font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.wg-intro p:first-child{margin-bottom:1.2rem}
+.wg-caption {margin-bottom:clamp(2rem,5vw,4rem)}
+.wg-entry{padding:clamp(1.7rem,4vw,3rem) 0;border-top:1px solid var(--line);align-items:flex-start}
+.wg-entry header{flex:1}
+.wg-entry h2{font-size:clamp(1.5rem,3vw,2.4rem);margin-top:.65rem}
+.wg-entry p{width:58%;line-height:1.65}
+.wg-entry small{color:var(--muted)}
+.wg-archive .footer{border-top:1px solid var(--line)}
+@media(max-width:700px){
+ .wg-intro,.wg-entry,.wg-caption{display:grid;gap:1rem}
+ .wg-entry p{width:auto}
+ .steam-frame{border-radius:.65rem}
+ .steam-link .steam-frame{aspect-ratio:2.55}
+ .steam-link img{width:202%;right:-6%}
+ .wg-archive .steam-frame{aspect-ratio:2.7;overflow-x:auto;scrollbar-width:thin}
+ .wg-archive .steam-frame img{width:177%}
+ .wg-caption{font-size:.78rem}
+ #work .section-head{gap:.75rem;align-items:start}
+}
