@@ -8,9 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="../portfolio.css">
+  <link rel="stylesheet" href="../portfolio.css?v=studio3">
   <script src="../language.js" defer></script>
   <script src="quote.js" defer></script>
+  <script src="../rates.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap bar"><a class="wordmark brand" href="../"><img src="../img/salmonslab-logo.png" alt="Цех Лосося / Salmon’s Lab" width="1584" height="672"></a><div class="lang" aria-label="Language"><button type="button" data-set-lang="ru" aria-pressed="true">RU</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div></div></header>
@@ -18,7 +19,7 @@
   <a href="../#services">← <span lang="ru">Услуги и цены</span><span lang="en">Services &amp; rates</span></a>
   <h1><span lang="ru">Запрос на ролик</span><span lang="en">Request a video quote</span></h1>
   <p class="lead"><span lang="ru">Выберите параметры ролика. Форма соберёт текст запроса, который можно отправить по почте или скопировать в Telegram.</span><span lang="en">Choose your video specs. The form drafts a request you can send by email or copy into Telegram.</span></p>
-  <form id="quote-form">
+  <form id="quote-form" method="post">
       <fieldset><legend><span lang="ru">Что нужно сделать</span><span lang="en">Service</span></legend><div class="options">
         <label class="choice"><input type="radio" name="type" value="ad" required><span><span lang="ru">Рекламный ролик</span><span lang="en">Video ad</span></span></label>
         <label class="choice"><input type="radio" name="type" value="motion"><span><span lang="ru">Моушен-дизайн</span><span lang="en">Motion design</span></span></label>
@@ -27,7 +28,7 @@
         <label class="choice"><input type="radio" name="type" value="localize"><span><span lang="ru">Локализация ролика</span><span lang="en">Video localization</span></span></label>
         <label class="choice"><input type="radio" name="type" value="campaign"><span><span lang="ru">Пакет кампании</span><span lang="en">Campaign package</span></span></label>
         <label class="choice"><input type="radio" name="type" value="unsure"><span><span lang="ru">Нужна консультация</span><span lang="en">Help me decide</span></span></label>
-      </div></fieldset>
+      </div><output id="price-hint" aria-live="polite"></output></fieldset>
       <div class="quote-fields">
         <label><span lang="ru">Где покажете ролик?</span><span lang="en">Where will it run?</span><input type="text" name="channel" maxlength="160"></label>
         <label><span lang="ru">Что должен сделать зритель?</span><span lang="en">What should viewers do?</span><input type="text" name="goal" maxlength="200"></label>
@@ -53,7 +54,7 @@
       </div></fieldset>
       <div class="quote-fields">
         <label><span lang="ru">Дедлайн (если известен)</span><span lang="en">Deadline (if known)</span><input type="date" name="deadline"></label>
-        <label><span lang="ru">Ориентир по бюджету</span><span lang="en">Budget range</span><input type="text" name="budget" maxlength="80"></label>
+        <label><span lang="ru">Ваш бюджет с валютой</span><span lang="en">Budget and currency</span><input type="text" name="budget" maxlength="80"></label>
       </div>
       <label><span lang="ru">Задача, ссылки на материалы и референсы</span><span lang="en">Brief, assets and reference links</span>
         <small><span lang="ru">Для адаптаций укажите нужные размеры, для локализации — языки.</span><span lang="en">Include target sizes for adaptations and languages for localization.</span></small><textarea name="details" rows="4" maxlength="2000"></textarea></label>

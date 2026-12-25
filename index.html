@@ -8,8 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800&amp;family=IBM+Plex+Sans:wght@400&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="portfolio.css?v=polar2">
+  <link rel="stylesheet" href="portfolio.css?v=studio3">
   <script src="language.js" defer></script>
+  <script src="rates.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
 <body>
 <main id="top">
@@ -19,10 +21,10 @@
     <div class="wrap bar">
       <a class="wordmark brand" href="#top"><img src="img/salmonslab-logo.png" alt="Цех Лосося / Salmon’s Lab" width="1584" height="672"></a>
       <nav>
-        <a href="quote/"><span lang="ru">Заказать ролик</span><span lang="en">Order a video</span></a>
-        <a href="#work"><span lang="ru">Работы</span><span lang="en">Work</span></a>
         <a href="#services"><span lang="ru">Услуги и цены</span><span lang="en">Services &amp; rates</span></a>
+        <a href="#work"><span lang="ru">Работы</span><span lang="en">Work</span></a>
         <a href="#contact"><span lang="ru">Контакт</span><span lang="en">Contact</span></a>
+        <a class="nav-order" href="quote/"><span lang="ru">Заказать ролик</span><span lang="en">Order a video</span></a>
       </nav>
       <div class="lang" aria-label="Language"><button type="button" data-set-lang="ru" aria-pressed="true">RU</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
     </div>
@@ -88,7 +90,7 @@
     <div class="rates">
       <article class="service">
         <h3><span lang="ru">Рекламный ролик</span><span lang="en">Video ad</span></h3>
-        <strong><span lang="ru">$400–1 200</span><span lang="en">$400–1,200</span></strong>
+        <strong><span data-price="ad">40 000–120 000 ₽</span></strong>
         <p><span lang="ru">Один ролик, 15–30 секунд</span><span lang="en">One 15–30 second spot</span></p>
         <ul>
           <li><span lang="ru">Идея и раскадровка</span><span lang="en">Concept and storyboard</span></li>
@@ -163,23 +165,23 @@
     <h3><span lang="ru">Версии и пакеты</span><span lang="en">Versions and packages</span></h3>
     <a class="rate" href="quote/?service=resize">
       <div><span lang="ru">Адаптация ролика</span><span lang="en">Video resize</span><small><span lang="ru">Одна версия под другое соотношение сторон</span><span lang="en">One additional aspect ratio</span></small></div>
-      <strong><span lang="ru">$50–150</span><span lang="en">$50–150</span> →</strong>
+      <strong><span data-price="resize">5 000–15 000 ₽</span> →</strong>
       <svg class="sample" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
-        <g class="lift-demo"><use href="#ad-still" transform="translate(0 76) scale(.57)"/><rect x="390" width="202" height="360" fill="#ffb38b"/><use href="#drink" transform="translate(491 180) rotate(12) scale(1.2)"/></g>
+        <g class="resize-demo"><use href="#ad-still" transform="translate(0 76) scale(.57)"/><rect x="390" width="202" height="360" fill="#ffb38b"/><use href="#drink" transform="translate(491 180) rotate(12) scale(1.2)"/></g>
       </svg>
     </a>
     <a class="rate" href="quote/?service=localize">
       <div><span lang="ru">Локализация ролика</span><span lang="en">Video localization</span><small><span lang="ru">Замена текста на одном языке по готовому переводу</span><span lang="en">One language using a supplied translation</span></small></div>
-      <strong><span lang="ru">$30–80</span><span lang="en">$30–80</span> →</strong>
+      <strong><span data-price="localize">3 000–8 000 ₽</span> →</strong>
       <svg class="sample" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
-        <rect width="600" height="360" fill="#191f3e"/><g text-anchor="middle" font-weight="700" font-size="90"><text x="300" y="146" fill="#ffb598">ЦИТРУС</text><text class="lift-demo" x="300" y="262" fill="#89e5de">CITRUS</text></g>
+        <rect width="600" height="360" fill="#191f3e"/><g text-anchor="middle" font-weight="700" font-size="90"><text x="300" y="146" fill="#ffb598">ЦИТРУС</text><text class="localize-demo" x="300" y="262" fill="#89e5de">CITRUS</text></g>
       </svg>
     </a>
     <a class="rate" href="quote/?service=campaign">
       <div><span lang="ru">Пакет кампании</span><span lang="en">Campaign package</span><small><span lang="ru">Основной ролик, короткие версии и адаптации</span><span lang="en">Hero video, cutdowns and format adaptations</span></small></div>
       <strong><span lang="ru">По смете</span><span lang="en">On request</span> →</strong>
       <svg class="sample" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
-        <use href="#ad-still" transform="translate(6 18) scale(.84)"/><g class="lift-demo"><rect x="378" y="30" width="186" height="322" stroke="#f1efea" stroke-width="14" fill="#191f3e"/><use href="#drink" transform="translate(470 190) rotate(14)"/></g>
+        <use href="#ad-still" transform="translate(6 18) scale(.84)"/><g class="package-demo"><rect x="378" y="30" width="186" height="322" stroke="#f1efea" stroke-width="14" fill="#191f3e"/><use href="#drink" transform="translate(470 190) rotate(14)"/></g>
       </svg>
     </a>
     <p class="lead"><span lang="ru">До старта согласуем сроки, порядок оплаты, число раундов правок и передачу исходников.</span><span lang="en">Before we start, we agree on timing, payment, revision rounds and source files.</span></p>
@@ -211,21 +213,21 @@
     <div class="project-grid">
       <article class="project">
         <a href="film/#coffee">
-          <img src="img/posters/coffeeandcigarettes.jpg" alt="" loading="lazy" decoding="async">
+          <span class="poster-frame"><img src="img/posters/coffeeandcigarettes.jpg" alt="" loading="lazy" decoding="async"></span>
           <h3><span lang="ru">Кофе и сигареты</span><span lang="en">Coffee and Cigarettes</span> <span aria-hidden="true">↗</span></h3>
         </a>
         <p><span lang="ru">ИНОЕКИНО · Постер, баннеры и вертикальный ролик</span><span lang="en">Inoekino · Poster, campaign banners and vertical video</span></p>
       </article>
       <article class="project">
         <a href="film/#antonioni">
-          <img src="img/posters/leclisse.jpg" alt="" loading="lazy" decoding="async">
+          <span class="poster-frame"><img src="img/posters/leclisse.jpg" alt="" loading="lazy" decoding="async"></span>
           <h3><span lang="ru">Цикл Антониони</span><span lang="en">The Antonioni cycle</span> <span aria-hidden="true">↗</span></h3>
         </a>
         <p><span lang="ru">ИНОЕКИНО · Визуальная система для четырёх релизов</span><span lang="en">Inoekino · One visual system for four releases</span></p>
       </article>
       <article class="project">
         <a href="film/#maywin">
-          <img src="img/posters/masterandmargarita.jpg" alt="" loading="lazy" decoding="async">
+          <span class="poster-frame"><img src="img/posters/masterandmargarita.jpg" alt="" loading="lazy" decoding="async"></span>
           <h3><span lang="ru">Каталог Maywin Media</span><span lang="en">Maywin Media catalogue</span> <span aria-hidden="true">↗</span></h3>
         </a>
         <p><span lang="ru">Оригинальный постер и локализация для шведского проката</span><span lang="en">Original key art and Swedish poster localization</span></p>
@@ -234,6 +236,7 @@
   </section>
   <section class="wrap section koritsa" aria-labelledby="koritsa-heading">
     <div class="koritsa-card">
+      <span class="night-view" aria-hidden="true"></span>
       <div>
         <p class="meta"><span lang="ru">Концептуальное проектирование</span><span lang="en">Concept design</span></p>
         <h2 id="koritsa-heading"><span lang="ru">ЖК «Корица»<br>От двора до двери</span><span lang="en">Koritsa<br>From courtyard to doorstep</span></h2>
@@ -245,6 +248,7 @@
     </div>
   </section>
   <section class="contact" id="contact">
+    <span class="aurora-icon spark" aria-hidden="true"></span>
     <div class="wrap section">
       <h2><span lang="ru">Обсудим проект?</span><span lang="en">Have a project in mind?</span></h2>
       <p class="lead"><span lang="ru">Расскажи о задаче, приложи материалы и укажи нужные форматы и дедлайн.</span><span lang="en">Tell me about the task, share your materials and include the formats and deadline.</span></p>
@@ -252,6 +256,6 @@
     </div>
   </section>
 </main>
-<footer class="wrap footer"><span lang="ru">ЦЕХ ЛОСОСЯ</span><span lang="en">SALMON’S LAB</span> <a href="film/"><span lang="ru">Кинопортфолио</span><span lang="en">Film portfolio</span></a></footer>
+<footer class="wrap footer"><span lang="ru">ЦЕХ ЛОСОСЯ</span><span lang="en">SALMON’S LAB</span> <a href="film/"><span lang="ru">Кинопортфолио</span><span lang="en">Film portfolio</span></a><a href="#top"><span lang="ru">Наверх</span><span lang="en">Back to top</span> ↑</a></footer>
 </body>
 </html>
