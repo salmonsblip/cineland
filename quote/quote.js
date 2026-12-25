@@ -37,6 +37,7 @@ form.addEventListener("submit", (event) => {
   updateEmail();
   copyStatus.textContent = "";
   result.hidden = false;
+  form.dispatchEvent(new Event("quote-ready"));
   result.querySelector("h2").focus();
 });
 
@@ -47,6 +48,7 @@ new MutationObserver(updateEmail).observe(document.documentElement, { attributeF
 document.getElementById("quote-copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(message.value);
+    form.dispatchEvent(new Event("quote-copied"));
     copyStatus.textContent = currentLanguage() === "ru" ? "Запрос скопирован." : "Request copied.";
   } catch {
     message.focus();
