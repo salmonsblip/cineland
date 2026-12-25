@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POLAR • Раскадровки</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3vw;max-width:1600px;background:#f8f6ef;color:#171625;font:14px monospace}
+header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}
+button,a{color:inherit;background:transparent;font:inherit;border:2px solid;border-radius:30px;text-decoration:none;padding:9px 16px;cursor:pointer}
+section{border-top:2px solid;margin-top:22px}h1{font-size:clamp(22px,3vw,48px);letter-spacing:-.06em;margin:0}h2{font-size:18px}
+div{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}figure{margin:0}canvas{width:100%;height:auto;display:block}figcaption{border-top:1px solid;padding:9px 0;line-height:1.55}b{color:#ab3715}
+.dark{color:white;background:#151526}.dark b{color:#ffa675}
+@media(max-width:850px){div{grid-template-columns:1fr 1fr}figcaption{font-size:12px}}
+@media print{nav{display:none}section{break-inside:avoid}div{grid-template-columns:repeat(4,1fr)}}
+</style>
+<header><h1>POLAR / Раскадровки</h1><nav><button onclick="document.body.classList.toggle('dark')">Сменить фон</button><a href="./#services">Смотреть в движении ↗</a></nav></header>
+<p>ЦЕХ ЛОСОСЯ　 /　 4,8 с　 /　 Зацикленная анимация</p>
+<section><h2>01　Рекламный ролик · Цитрус</h2><div><figure><canvas data-scene="0" data-frame="0" width="900" height="540"></canvas><figcaption><b>0,0 с</b>　Банка в окружении брызг</figcaption></figure><figure><canvas data-scene="0" data-frame="0.16666666666666669" width="900" height="540"></canvas><figcaption><b>0,8 с</b>　Долька проходит перед этикеткой</figcaption></figure><figure><canvas data-scene="0" data-frame="0.5" width="900" height="540"></canvas><figcaption><b>2,4 с</b>　Смена наклона и планов</figcaption></figure><figure><canvas data-scene="0" data-frame="0.7916666666666666" width="900" height="540"></canvas><figcaption><b>3,8 с</b>　Возврат по дуге</figcaption></figure></div></section>
+<section><h2>02　Моушен-дизайн · Жидкий хром</h2><div><figure><canvas data-scene="1" data-frame="0" width="900" height="540"></canvas><figcaption><b>0,0 с</b>　Разброс букв</figcaption></figure><figure><canvas data-scene="1" data-frame="0.1875" width="900" height="540"></canvas><figcaption><b>0,9 с</b>　Сборка по очереди</figcaption></figure><figure><canvas data-scene="1" data-frame="0.5" width="900" height="540"></canvas><figcaption><b>2,4 с</b>　Блик на логотипе</figcaption></figure><figure><canvas data-scene="1" data-frame="0.9583333333333333" width="900" height="540"></canvas><figcaption><b>4,6 с</b>　Распад волной</figcaption></figure></div></section>
+<section><h2>03　AI-видео · Орбита</h2><div><figure><canvas data-scene="2" data-frame="0" width="900" height="540"></canvas><figcaption><b>0,0 с</b>　Выход на орбиту</figcaption></figure><figure><canvas data-scene="2" data-frame="0.25" width="900" height="540"></canvas><figcaption><b>1,2 с</b>　Пролёт перед луной</figcaption></figure><figure><canvas data-scene="2" data-frame="0.5" width="900" height="540"></canvas><figcaption><b>2,4 с</b>　Крен влево</figcaption></figure><figure><canvas data-scene="2" data-frame="0.75" width="900" height="540"></canvas><figcaption><b>3,6 с</b>　Уход в глубину</figcaption></figure></div></section>
+<script src="scenes.js"></script></html>
