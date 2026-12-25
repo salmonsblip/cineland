@@ -55,3 +55,8 @@ article>p:not(.label){color:#dbdbdc}
  .footer .button{padding:.6rem}
 }
 @media(max-width:380px){.back{display:none}.lang{margin-left:auto}}
+
+.team-photo{position:relative;overflow:hidden;aspect-ratio:2.55;border-radius:1.2rem;margin-bottom:clamp(1.25rem,3vw,2.5rem);background:#262626}
+.team-photo img{width:109%;max-width:none;height:100%;object-fit:cover;object-position:0 56%;filter:grayscale(1) brightness(1.065) contrast(1.08)}
+.team-photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 5vw #080b112b;pointer-events:none}
+@media(max-width:720px){.team-photo{aspect-ratio:2;border-radius:.85rem}.team-photo img{object-position:0 75%}}
