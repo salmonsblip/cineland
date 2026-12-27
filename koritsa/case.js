@@ -36,3 +36,16 @@ function layout() {
 }
 wide.addEventListener('change', layout);
 layout();
+const angles = document.querySelector('.angles');
+const renders = document.querySelector('.renders');
+const choices = [...angles.querySelectorAll('button')];
+function showAngle(index) {
+  choices.forEach((choice, i) => {
+    choice.setAttribute('aria-pressed', String(i === index));
+    renders.children[i].hidden = i !== index;
+  });
+}
+choices.forEach((choice, i) => choice.addEventListener('click', () => showAngle(i)));
+showAngle(0);
+angles.hidden = false;
+renders.classList.add('is-ready');
