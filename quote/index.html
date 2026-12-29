@@ -9,10 +9,11 @@
   <link rel="preload" href="../fonts/ceh-mono-variable-1.8.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts/ceh.css">
   <title>Запрос на ролик — ЦЕХ ЛОСОСЯ / Salmon’s Lab</title>
-  <meta name="description" content="Соберите запрос на коммерческое предложение для рекламного ролика, моушена или AI-видео.">
+  <meta name="description" content="Расскажите о ролике и оставьте контакт. Влад из «Цеха Лосося» ответит по срокам и стоимости.">
   <link rel="stylesheet" href="../portfolio.css?v=ceh18body">
   <script src="../language.js" defer></script>
-  <script src="quote.js?v=6" defer></script>
+  <link rel="stylesheet" href="send.css?v=1">
+  <script src="quote.js?v=7" defer></script>
   <script src="../rates.js?v=5" defer></script>
   <script defer src="../metrika.js"></script>
 </head>
@@ -21,8 +22,8 @@
 <main class="wrap section quote">
   <a href="../#services">← <span lang="ru">Услуги и цены</span><span lang="en">Services &amp; rates</span></a>
   <h1><span lang="ru">Запрос на ролик</span><span lang="en">Request a video quote</span></h1>
-  <p class="lead"><span lang="ru">Выберите параметры ролика. Форма соберёт текст запроса, который можно отправить по почте или скопировать в Telegram.</span><span lang="en">Choose your video specs. The form drafts a request you can send by email or copy into Telegram.</span></p>
-  <form id="quote-form" method="post">
+  <p class="lead"><span lang="ru">Расскажите, какой ролик нужен, и оставьте контакт. Я отвечу по срокам и стоимости.</span><span lang="en">Tell me about your video and how to reach you. I’ll get back to you with a timeline and a quote.</span></p>
+  <form id="quote-form" method="post" class="ym-hide-content">
       <fieldset><legend><span lang="ru">Что нужно сделать</span><span lang="en">Service</span></legend><div class="options">
         <label class="choice"><input type="radio" name="type" value="ad" required><span><span lang="ru">Рекламный ролик</span><span lang="en">Video ad</span></span></label>
         <label class="choice"><input type="radio" name="type" value="motion"><span><span lang="ru">Моушен-дизайн</span><span lang="en">Motion design</span></span></label>
@@ -61,19 +62,38 @@
       </div>
       <label><span lang="ru">Задача, ссылки на материалы и референсы</span><span lang="en">Brief, assets and reference links</span>
         <small><span lang="ru">Для адаптаций укажите нужные размеры, для локализации — языки.</span><span lang="en">Include target sizes for adaptations and languages for localization.</span></small><textarea name="details" rows="4" maxlength="2000"></textarea></label>
-      <div class="actions"><button type="submit" class="button primary"><span lang="ru">Собрать запрос</span><span lang="en">Prepare request</span></button></div>
-  </form>
+      <button id="review" type="button" aria-controls="quote-result" aria-expanded="false" disabled><span lang="ru">Посмотреть текст или отправить по почте</span><span lang="en">Review the text or send by email</span></button>
   <section id="quote-result" hidden>
-    <h2 tabindex="-1"><span lang="ru">Готовый запрос</span><span lang="en">Your request</span></h2>
+    <h2 tabindex="-1"><span lang="ru">Текст заявки</span><span lang="en">Your request</span></h2>
     <label><span lang="ru">Текст можно отредактировать перед отправкой</span><span lang="en">You can edit the text before sending</span><textarea id="quote-message" rows="10"></textarea></label>
     <div class="actions">
-      <a class="button primary" id="quote-email" href="mailto:salmonslab@gmail.com"><span lang="ru">Открыть письмо</span><span lang="en">Open email draft</span></a>
+      <a class="button" id="quote-email" href="mailto:salmonslab@gmail.com"><span lang="ru">Открыть письмо</span><span lang="en">Open email draft</span></a>
       <button class="button" type="button" id="quote-copy"><span lang="ru">Скопировать текст</span><span lang="en">Copy text</span></button>
-      <a class="button" href="https://t.me/salmonslab" target="_blank" rel="noopener">Telegram ↗</a>
     </div>
     <p id="quote-status" role="status"></p>
   </section>
-  <noscript><p><span lang="ru">Для сборки запроса включите JavaScript или напишите на</span><span lang="en">Enable JavaScript to prepare the request, or email</span> <a href="mailto:salmonslab@gmail.com">salmonslab@gmail.com</a>.</p></noscript>
+      <section id="reply">
+        <h2><span lang="ru">Как с вами связаться?</span><span lang="en">How can I reach you?</span></h2>
+        <div class="quote-fields">
+          <label><span lang="ru">Почта, телефон или @ник в Telegram</span><span lang="en">Email, phone or Telegram @username</span><input id="contact" name="contact" type="text" required maxlength="150" autocapitalize="off" spellcheck="false" autocomplete="off" dir="auto"></label>
+          <label><span lang="ru">Имя (необязательно)</span><span lang="en">Name (optional)</span><input name="customer" type="text" maxlength="80" autocomplete="name" dir="auto"></label>
+        </div>
+        <label class="trap" aria-hidden="true">Website<input type="text" name="website" autocomplete="off" tabindex="-1"></label>
+        <label class="consent"><input type="checkbox" name="consent" required><span><span lang="ru">Согласен на передачу заявки и контакта Владу из «Цеха Лосося» через Telegram для оценки проекта и ответа.</span><span lang="en">I agree to share my request and contact details with Vlad at Salmon’s Lab via Telegram for a quote and a reply.</span></span></label>
+        <div class="actions">
+          <button type="submit" class="button primary" id="send" disabled><span lang="ru">Отправить заявку</span><span lang="en">Send request</span></button>
+          <span id="sending" role="status" hidden><span lang="ru">Отправляю…</span><span lang="en">Sending…</span></span>
+        </div>
+        <div id="failure" tabindex="-1" role="alert" hidden><p></p><a id="mail-backup" href="mailto:salmonslab@gmail.com"><span lang="ru">Отправить по почте</span><span lang="en">Send by email</span></a></div>
+      </section>
+  </form>
+  <section id="receipt" tabindex="-1" hidden>
+    <h2><span lang="ru">Заявка принята</span><span lang="en">Request received</span></h2>
+    <p><span lang="ru">Номер заявки</span><span lang="en">Reference</span> <strong id="number"></strong></p>
+    <p><span lang="ru">Спасибо! Свяжусь с вами по указанному контакту, чтобы обсудить сроки и стоимость.</span><span lang="en">Thanks! I’ll contact you about the schedule and cost using the details you provided.</span></p>
+    <button class="button" id="another" type="button"><span lang="ru">Ещё одна заявка</span><span lang="en">New request</span></button>
+  </section>
+  <noscript><p><span lang="ru">Для отправки включите JavaScript или напишите на</span><span lang="en">Enable JavaScript to submit, or email</span> <a href="mailto:salmonslab@gmail.com">salmonslab@gmail.com</a>.</p></noscript>
 </main>
 </body>
 </html>
