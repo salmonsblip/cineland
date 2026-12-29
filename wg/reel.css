@@ -69,7 +69,7 @@ article>p:not(.label){color:#dbdbdc}
 .team-hero .label{font-weight:600;text-shadow:0 1px 5px #160e0a}
 .team-hero .label i{background:var(--accent)}
 .bio{display:grid;grid-template-columns:1fr 1.65fr;gap:2rem;align-items:end}
-.bio p:last-child{font:500 clamp(1rem,1.3vw,1.15rem)/1.45 var(--proza);text-shadow:0 1px 5px #110c09}
+.bio p:last-child{font:var(--body-weight) clamp(1rem,1.3vw,1.15rem)/1.45 var(--proza);text-shadow:0 1px 5px #110c09}
 @media(max-width:850px){
  .bio{display:block;max-width:34rem}
  .bio .label{margin-bottom:.55rem}
