@@ -7,8 +7,8 @@
 .tag,small,figcaption,.photos a{font:500 clamp(.74rem,1vw,.9rem)/1.45 var(--ceh);text-transform:uppercase;letter-spacing:.03em}
 .tag{display:flex;align-items:center;gap:.7em}
 .tag:before{content:"";width:.8em;height:.8em;background:#d67b53;border-radius:50%;flex:none}
-h1,h2,h3{font:800 clamp(3rem,5.6vw,5.5rem)/.98 'Fira Sans Extra Condensed',sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin-top:1rem}
-h1{font-size:clamp(3.5rem,12vw,12rem);margin-block:.1em .14em}
+h1,h2,h3{font:700 clamp(1.9rem,4.25vw,4.1rem)/1.08 var(--ceh);letter-spacing:-.03em;text-transform:uppercase;margin-top:1rem}
+h1{font-size:clamp(2.3rem,11vw,10rem);margin-block:.1em .14em}
 .cover a{font-size:clamp(.95rem,1.65vw,1.45rem);text-decoration:none;border-bottom:1px solid;padding-bottom:.2em}
 .yard,.drawings,.tour{padding-block:var(--space)}
 .pair,.photos,.route{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,3rem)}
@@ -23,7 +23,7 @@ article{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:2rem}
 article+article{margin-top:3rem}
 article img{width:100%;max-height:80svh;object-fit:contain}
 small{color:#f5ae86}
-h3{font-size:clamp(2.35rem,4vw,4.2rem);margin-bottom:.4em}
+h3{font-size:clamp(1.65rem,3.15vw,3.15rem);margin-bottom:.4em}
 @media(min-width:761px) and (min-height:520px){
  .enhanced{display:grid;grid-template-columns:54% 1fr;gap:6%}
  .enhanced .viewer{display:block;position:sticky;top:10vh;height:80vh;align-self:start}
@@ -50,7 +50,7 @@ details .photos{padding-bottom:2rem}
  .tag{font-size:.68rem}
  .route{margin-top:2rem}
  article img{max-height:none}
- h2{font-size:clamp(2.5rem,10vw,4rem)}
+ h2{font-size:clamp(1.85rem,8.2vw,3.4rem)}
 }
 @media(prefers-reduced-motion:reduce){.viewer img{transition:none}}
 .identity,.architecture{padding-top:var(--space)}

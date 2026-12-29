@@ -33,7 +33,7 @@
 .case-copy{padding-block:2.5rem}
 .case-type{font-size:clamp(.7rem,1vw,.88rem);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
 .case-type b{margin-right:.8rem;white-space:nowrap;letter-spacing:0}
-.case-copy h3{font:800 clamp(2.6rem,5.1vw,6.1rem)/1 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:-.03em;margin:.9rem 0 1.55rem}
+.case-copy h3{text-wrap:balance;font:700 clamp(1.8rem,4vw,4.2rem)/1.1 var(--ceh);letter-spacing:-.03em;margin:.9rem 0 1.55rem}
 .case-copy .button{color:#121923;background:var(--paper);border-color:transparent;font-size:clamp(.85rem,1.1vw,1rem);margin:0}
 .case-band .button:is(:hover,:focus-visible){background:var(--accent);color:var(--ink)}
 .cinema-band{background:#e8dfd0;color:var(--ink)}
@@ -54,7 +54,7 @@
 .case-band .night-view{left:36%;background:linear-gradient(90deg,#0c1322,transparent 35%),url('../img/koritsa.webp') center 43%/cover}
 @media(min-width:1800px){.case-copy{width:88%}}
 @media(max-width:900px){
- .case-copy h3{font-size:4.9vw}
+ .case-copy h3{font-size:4.1vw}
  .case-type{font-size:.67rem}
  .case-art img{object-position:center}
 }
@@ -65,7 +65,7 @@
  .case-art,.case-posters{position:relative;order:-1;width:100%;inset:auto;height:clamp(10rem,49vw,18rem)}
  .case-posters{width:93%;margin:1rem auto 0;height:auto;transform:rotate(-4deg);padding-block:1.25rem .4rem}
  .case-copy{padding-block:1.65rem 2rem}
- .case-copy h3{font-size:clamp(2.15rem,9.5vw,3.8rem);margin:.65rem 0 1.25rem}
+ .case-copy h3{font-size:clamp(1.55rem,8vw,3.4rem);margin:.65rem 0 1.25rem}
  .case-band .night-view{left:0;background:url('../img/koritsa.webp') center 45%/cover}
  .wg-wide .case-art img{object-position:right center}
  .wg-wide{background:#251f1c}
