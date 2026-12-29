@@ -1,0 +1,93 @@
+@media (max-width: 45rem) {
+  /* Shared case navigation */
+  .bar, .top .wrap { min-height: 4.25rem; padding-block: .45rem; gap: .5rem; }
+  .bar, main .wrap, .footer { width: calc(100% - 2rem); }
+  .film-archive .wrap { width: 100%; }
+  .bar .brand img { width: clamp(4.5rem, 22vw, 7rem); }
+  .brand, .back, .footer a, .march-copy a, .mail a {
+    display: inline-flex; align-items: center; min-height: 2.75rem;
+  }
+  .bar .back, .footer a { font-size: .875rem; gap: .4em; }
+  .bar .back { margin-left: auto; }
+  .bar .lang { margin-left: 0; }
+  .lang button {
+    box-sizing: border-box; min-width: 2.75rem; min-height: 2.75rem;
+    padding: .25rem; font-size: .875rem; text-align: center;
+  }
+  .footer { gap: .75rem; padding-block: 1.25rem; }
+  .footer a { margin: 0; justify-content: center; }
+  .footer .button { padding: .65rem .85rem; min-height: 3rem; }
+  h1, h2, h3, summary, .button, .cue button, figcaption { overflow-wrap: anywhere; }
+  p, dd { text-wrap: pretty; }
+
+  /* Film */
+  .film-archive .top .wrap { flex-wrap: wrap; row-gap: 0; padding-bottom: 0; }
+  .film-archive .lang { border: 2px solid currentColor; border-radius: 2rem; padding: 2px; gap: 2px; }
+  .film-archive .lang button { border-radius: 2rem; }
+  .film-archive nav.links { order: 1; display: flex; width: 100%; justify-content: space-between; gap: .25rem; flex-wrap: wrap; }
+  nav.links a { display: flex; align-items: center; min-height: 2.75rem; font-size: clamp(.8125rem,3.6vw,.9375rem); color: var(--ink); }
+  .film-archive .contact p a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .film-archive section.block { padding-top: 3rem; }
+  .film-archive :is(section[id],article.case) { scroll-margin-top: 7.5rem; }
+  .hero { padding-block: clamp(1.75rem,7vw,3rem) 2rem; }
+  .hero h1 { font-size: clamp(1.5rem,7.8vw,3.5rem); }
+  .hero-row { margin-top: 1.25rem; gap: 1.5rem; }
+  .lede { font-size: 1.0625rem; line-height: 1.5; }
+  .btn, .tabs button { box-sizing: border-box; min-height: 3rem; justify-content: center; text-align: center; border-radius: .85rem; font-size: .9375rem; }
+  .tabs { display: grid; grid-template-columns: 1.2fr 1fr; gap: .5rem; }
+  .tabs button { padding: .5rem .3rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .tabs button[aria-selected=true] { color: var(--paper); background: var(--ink); }
+  .grid { gap: 1.5rem .8rem; }
+  .grid figcaption .t { font-size: 1rem; }
+  .mono, .case dt, .deliv span, .foot { font-size: .8125rem; line-height: 1.45; letter-spacing: .015em; }
+  .steps span { font-size: 1rem; }
+  .mail { gap: .65rem; }
+  .mail a { font-size: clamp(1rem,4.6vw,1.55rem); }
+  .foot { opacity: .8; }
+
+  /* WG */
+  .team-hero .label, .label, .caption, .reel-tag, .action { font-size: .8125rem; line-height: 1.4; letter-spacing: .015em; }
+  .team-hero { padding-inline: 1rem; }
+  .team-hero h1 { font-size: clamp(2rem,11vw,4rem); }
+  .bio .label { display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
+  .bio .separator { display: none; }
+  .team-hero::before { background: linear-gradient(165deg,#120f0c99,transparent 32%),linear-gradient(0deg,#160e0bf5, #160e0ba6 28%,transparent 57%); }
+  .bio p:last-child { line-height: 1.5; }
+  .cue button { min-height: 3rem; font-size: 1rem; line-height: 1.35; gap: .8rem; padding-block: .55rem; }
+  .cue time { flex: none; font: 500 .875rem var(--ceh); opacity: .85; }
+  .still span:first-of-type { font-size: .9375rem; }
+  .cover .play { min-width: 2.75rem; }
+  .march-copy a { font-size: .9375rem; padding: .9rem 1rem; }
+  .march-copy h2 { font-size: clamp(1.55rem,8.5vw,3.5rem); }
+
+  /* Koritsa */
+  .koritsa-archive { --space: clamp(2.75rem,10vw,4rem); }
+  .tag, .koritsa-archive small, .koritsa-archive figcaption { font-size: .8125rem; letter-spacing: .015em; }
+  .koritsa-archive .cover a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1rem; }
+  .koritsa-archive h2 { font-size: clamp(1.5rem,7vw,3.15rem); }
+  .koritsa-archive h3 { font-size: clamp(1.375rem,6.2vw,2rem); }
+  .koritsa-archive :is(h2,h3) { line-height: 1.12; text-wrap: balance; }
+  .pair, .route article { gap: 1rem; }
+  .pair { margin-bottom: 1.5rem; }
+  .angles button { font-size: .9375rem; min-height: 3rem; }
+  .photos a { display: block; min-width: 0; min-height: 2.75rem; font-size: .875rem; }
+  .koritsa-archive summary { gap: .75rem; align-items: center; font-size: 1.0625rem; min-height: 3.5rem; padding-block: .95rem; }
+  .koritsa-archive summary::after { flex: none; font-size: 1.4rem; }
+}
+@media (max-width: 26rem) {
+  .bar { gap: .25rem; }
+  .bar .back { font-size: .8125rem; }
+  .footer { flex-direction: column-reverse; gap: .25rem; }
+  .footer .button, .cta-row .btn, .mail .btn { width: 100%; }
+  .tabs button { font-size: .875rem; }
+}
+@media (max-width: 22rem) {
+  .bar .brand img { width: 4rem; }
+  .bio .period { flex-basis: 100%; }
+  .team-hero .label, .tag, .reel-tag { font-size: .75rem; }
+  .tabs { grid-template-columns: 1fr; }
+}
+@media (max-width: 45rem) and (max-height: 30rem) {
+  .film-archive header.top { position: static; }
+  .film-archive :is(section[id],article.case) { scroll-margin-top: 1rem; }
+}
