@@ -68,9 +68,61 @@
   .quote:has(#selection:not([hidden])) #task { height:4.7rem; }
   #selection:not([hidden]) { margin:.25rem 0 .6rem; padding:.45rem .7rem; gap:.2rem .65rem; }
 }
-@media (max-width:23rem) {
-  #extras summary { font-size:.9rem; gap:.4rem; }
-  #extras-summary { font-size:.8rem; }
-  #reply .actions { column-gap:.65rem; }
-  #review { font-size:.875rem; }
+/* Mobile quote form */
+@media (max-width:45rem) {
+  .top .bar, .quote.section { width:min(100% - 2rem,42rem); }
+  .top .bar { padding-block:.4rem; }
+  .top .lang button { min-width:2.75rem; min-height:2.75rem; font-size:.875rem; }
+  .quote.section { padding-top:.35rem; }
+  .quote > a { display:inline-flex; align-items:center; gap:.5em; min-height:2.75rem; font-size:.9375rem; }
+  .quote h1 { font-size:clamp(1.75rem,8.2vw,2.25rem); margin-top:.25rem; line-height:1.08; }
+  .quote .lead { font-size:1rem; line-height:1.45; }
+  .quote :is(h1,h2,legend,label,summary,.button,#selection) { overflow-wrap:anywhere; }
+  .quote :is(h2,#failure,#receipt,#service-options) { scroll-margin-top:6rem; }
+  .main-field, .extras-body legend { font-size:1.0625rem; }
+  .quote input:not([type="radio"],[type="checkbox"]), .quote textarea {
+    min-width:0; max-width:100%; min-height:3rem;
+    font-size:1rem; line-height:1.45;
+  }
+  .quote textarea { resize:vertical; }
+  .quote #task { min-height:4.875rem; }
+  #selection:not([hidden]) { align-items:center; gap:0 .75rem; padding:.25rem .75rem .45rem; }
+  #service-choice, #failure a { min-height:2.75rem; }
+  #failure a { display:inline-flex; align-items:center; }
+  .quote #selection #price-hint:not(:empty) { font-size:.9375rem; }
+  #extras summary { font-size:1rem; font-weight:650; gap:.5rem; min-height:3.5rem; }
+  #extras-summary { font-size:.875rem; }
+  .extras-body { padding-top:.5rem; }
+  .quote-fields, .extras-body > label { font-size:1rem; line-height:1.4; }
+  .quote-fields label { display:flex; flex-direction:column; justify-content:space-between; min-width:0; }
+  .quote .options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+  .quote .options:has(input:is([name="format"],[name="assets"])) {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,max(12.5rem,45%)),1fr));
+  }
+  .quote .choice {
+    min-height:3rem; padding:.625rem .65rem; border-radius:.875rem;
+    line-height:1.3; font-size:1rem; background:#fff;
+  }
+  .quote .choice:has(input:checked) { background:var(--accent); }
+  .choice input { flex:none; width:1rem; height:1rem; }
+  .choice > span { min-width:0; hyphens:auto; }
+  .choice:last-child:nth-child(odd) { grid-column:1 / -1; }
+  .extra-actions { flex-wrap:wrap; gap:.5rem; }
+  #reset-options, #review { font-size:.9375rem; }
+  #reply .consent { font-size:1rem; line-height:1.45; min-height:2.75rem; }
+  #reply .consent input { width:1.375rem; height:1.375rem; }
+  #reply .actions { gap:.4rem .8rem; }
+  #send { flex:1 1 max-content; min-height:3.25rem; padding-inline:.75rem; }
+  #review { padding-inline:.25rem; }
+  #quote-result .actions { display:grid; grid-template-columns:minmax(0,1fr); gap:.65rem; }
+  #quote-result .button, #receipt .button { width:100%; text-align:center; min-height:3rem; }
+  #quote-result textarea { min-height:12rem; }
+  #failure, #receipt { overflow-wrap:anywhere; }
+}
+@media (max-width:24rem) {
+  .quote .options:not(:has(input[name="duration"])) { grid-template-columns:minmax(0,1fr); }
+  .quote .choice { min-height:2.75rem; }
+  #extras summary { gap:.375rem; }
+  #reply .actions { column-gap:.5rem; }
+  #send { padding-inline:.5rem; }
 }
