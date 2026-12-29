@@ -1,7 +1,7 @@
 .bar{border-bottom:1px solid var(--ink)}
 .back{margin-left:auto;font-size:.88rem}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;margin-block:clamp(2rem,4vw,4rem)}
-.intro p:not(.label),article>p:not(.label){font:400 clamp(1.05rem,1.35vw,1.22rem)/1.45 'IBM Plex Sans',sans-serif;max-width:55ch}
+.intro p:not(.label),article>p:not(.label){font:400 clamp(1rem,1.25vw,1.125rem)/1.6 var(--ceh);max-width:55ch}
 .label,.caption,.action,.reel-tag{font:500 clamp(.7rem,1vw,.86rem)/1.5 var(--ceh);text-transform:uppercase;letter-spacing:.04em}
 .label i{display:inline-block;width:.78em;height:.78em;background:#fa613b;border-radius:50%;margin-right:.45rem}
 .intro .label{margin-bottom:.75rem}
@@ -69,7 +69,7 @@ article>p:not(.label){color:#dbdbdc}
 .team-hero .label{font-weight:600;text-shadow:0 1px 5px #160e0a}
 .team-hero .label i{background:var(--accent)}
 .bio{display:grid;grid-template-columns:1fr 1.65fr;gap:2rem;align-items:end}
-.bio p:last-child{font:500 clamp(1.02rem,1.46vw,1.28rem)/1.34 'IBM Plex Sans',sans-serif;text-shadow:0 1px 5px #110c09}
+.bio p:last-child{font:500 clamp(1rem,1.3vw,1.15rem)/1.45 var(--ceh);text-shadow:0 1px 5px #110c09}
 @media(max-width:850px){
  .bio{display:block;max-width:34rem}
  .bio .label{margin-bottom:.55rem}
@@ -92,7 +92,7 @@ article>p:not(.label){color:#dbdbdc}
 .march-copy h2{margin:1.75rem 0 .65rem;font:700 clamp(1.85rem,5.5vw,5.35rem)/1.08 var(--ceh);text-transform:uppercase;letter-spacing:-.03em}
 .march-rank{color:#ffe0a2;font-size:clamp(.85rem,1.25vw,1.05rem)}
 .march-rank:before{flex:none;content:"";width:1.5em;height:1em;background:linear-gradient(#ba2937 33%,white 33% 67%,#284b9b 67%);box-shadow:0 0 0 1px #fff4}
-.march-story{font:400 clamp(1.05rem,1.4vw,1.22rem)/1.48 'IBM Plex Sans',sans-serif;max-width:45ch;margin:1.55rem 0;color:#e3f0f3}
+.march-story{font:400 clamp(1rem,1.3vw,1.125rem)/1.6 var(--ceh);max-width:45ch;margin:1.55rem 0;color:#e3f0f3}
 .march-copy a{width:fit-content;background:linear-gradient(#ff893c,#eb4c14);border:1px solid #ffab66;color:white;text-shadow:0 1px 3px #8b2700;padding:.85rem 1.6rem;text-decoration:none;font-size:1.1rem}
 .march-copy a:hover,.march-copy a:focus-visible{filter:brightness(1.13)}
 .march-art{position:relative;align-self:stretch;isolation:isolate}
