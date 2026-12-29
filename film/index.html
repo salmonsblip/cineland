@@ -25,17 +25,19 @@
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="../favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
+<link rel="preload" href="../fonts/ceh-mono-variable-1.8.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/ceh.css">
 <title>Film portfolio — Salmon’s Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: a light table of key art — posters with print crop marks, specs in mono, a billing block to close. */
 :root{
   --paper:#EDEFF0; --ink:#15171A; --muted:#5B6168; --line:#C7CBCF; --slot:#DADDE0; --salmon:#D9644C; --on-salmon:#FFFFFF;
   --f-display:"Fira Sans Extra Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-mono:var(--ceh);
   --s1:.75rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem; --s6:6rem;
   --maxw:1200px;
 }

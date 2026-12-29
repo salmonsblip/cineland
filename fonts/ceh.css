@@ -1,0 +1,12 @@
+@font-face {
+  font-family: "CEH Mono Variable";
+  src: url("ceh-mono-variable-1.8.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --ceh: "CEH Mono Variable", ui-monospace, Consolas, monospace;
+  font-optical-sizing: auto;
+}

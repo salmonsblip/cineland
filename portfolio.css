@@ -5,7 +5,7 @@
   --muted: #595752;
   --line: #c9c4ba;
   --accent: #ff8f78;
-  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  font-family: var(--ceh);
   color: var(--ink);
   background: var(--paper);
 }

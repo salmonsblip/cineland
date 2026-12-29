@@ -2,7 +2,7 @@
 .back{margin-left:auto;font-size:.88rem}
 .intro{display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center;margin-block:clamp(2rem,4vw,4rem)}
 .intro p:not(.label),article>p:not(.label){font:400 clamp(1.05rem,1.35vw,1.22rem)/1.45 'IBM Plex Sans',sans-serif;max-width:55ch}
-.label,.caption,.action,.reel-tag{font:500 clamp(.7rem,1vw,.86rem)/1.5 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
+.label,.caption,.action,.reel-tag{font:500 clamp(.7rem,1vw,.86rem)/1.5 var(--ceh);text-transform:uppercase;letter-spacing:.04em}
 .label i{display:inline-block;width:.78em;height:.78em;background:#fa613b;border-radius:50%;margin-right:.45rem}
 .intro .label{margin-bottom:.75rem}
 h1,.intro h2,.cover strong,article h3{font:800 clamp(3.2rem,7.6vw,7.3rem)/.97 'Fira Sans Extra Condensed','Arial Narrow',sans-serif;letter-spacing:-.03em;text-transform:uppercase}

@@ -26,7 +26,7 @@
 .case-intro{border-top:1px solid #ffffff40;padding-top:1.15rem;scroll-margin-top:2rem}
 .case-intro h2{font-size:clamp(1.7rem,2.6vw,2.2rem);margin-bottom:.65rem}
 .case-intro h2::after{content:" ↓";color:var(--accent)}
-.case-intro nav{font-family:"IBM Plex Mono",monospace;gap:.5rem 1.4rem}
+.case-intro nav{font-family:var(--ceh);gap:.5rem 1.4rem}
 .case-intro a{text-decoration-thickness:1px;text-underline-offset:.28em;padding-block:.3rem}
 .case-intro a:hover{color:var(--accent)}
 .case-band{position:relative;isolation:isolate;overflow:hidden;display:grid;align-content:center;min-height:clamp(18rem,24vw,33rem);padding:0;border-radius:0;color:white}
