@@ -4,8 +4,8 @@ const message = document.getElementById("quote-message");
 const email = document.getElementById("quote-email");
 const copyStatus = document.getElementById("quote-status");
 const labels = {
-  ru: { subject: "Запрос коммерческого предложения на ролик", channel: "Площадки", goal: "Цель", deadline: "Дедлайн", budget: "Бюджет", details: "Задача и материалы" },
-  en: { subject: "Video quote request", channel: "Channels", goal: "Goal", deadline: "Deadline", budget: "Budget", details: "Brief and materials" },
+  ru: { subject: "Заявка на ролик", channel: "Площадки", goal: "Цель", deadline: "Дедлайн", budget: "Бюджет" },
+  en: { subject: "Video quote request", channel: "Channels", goal: "Goal", deadline: "Deadline", budget: "Budget" },
 };
 const currentLanguage = () => document.documentElement.lang === "en" ? "en" : "ru";
 
@@ -26,7 +26,13 @@ const lead = document.querySelector('.quote .lead');
 const backup = document.getElementById('mail-backup');
 const status = document.getElementById('sending');
 const tr = (ru, en) => currentLanguage() === 'en' ? en : ru;
-const fieldNames = ['type', 'duration', 'format', 'assets', 'channel', 'goal', 'deadline', 'budget', 'details'];
+const task = document.getElementById('task');
+const extras = document.getElementById('extras');
+const choice = document.getElementById('service-choice');
+const summary = extras.querySelector('summary');
+const resetOptions = document.getElementById('reset-options');
+const optionLabels = document.getElementById('extras-summary');
+const optionalFields = [...extras.querySelectorAll('input')];
 let edited = false;
 let sending = false;
 let pending;
@@ -40,18 +46,60 @@ function buildText() {
     const value = input.closest('label').querySelector('[lang=' + lang + ']').textContent;
     return group + ': ' + value;
   });
-  for (const name of fieldNames.slice(4)) {
+  for (const name of ['channel','goal','deadline','budget']) {
     const value = form.elements[name].value.trim();
     if (value) items.push(copy[name] + ': ' + value);
   }
-  return copy.subject + '\n\n' + items.join('\n');
+  return [copy.subject, task.value.trim(), items.join('\n')].filter(Boolean).join('\n\n');
 }
 
-function draft() {
-  return edited ? message.value.trim() : buildText();
+function refreshExtras() {
+  const count = optionalFields.filter(field => field.type === 'radio' ? field.checked : field.value.trim()).length;
+  optionLabels.textContent = count ? tr('добавлено ' + count, count + ' added') : tr('необязательно', 'optional');
+  resetOptions.disabled = !count || sending;
+  const picked = extras.querySelector('input[name="type"]:checked');
+  document.getElementById('selection').hidden = !picked;
+  if (picked) {
+    const title = picked.closest('label').querySelector('[lang=' + currentLanguage() + ']').textContent;
+    choice.textContent = title;
+    choice.setAttribute('aria-label', tr('Изменить услугу, ', 'Change service, ') + title);
+  }
 }
+function refreshLanguage() {
+  task.placeholder = tr('Например, ролик для кофейни на 15 секунд', 'For example, a 15-second video for my new café');
+  contact.placeholder = tr('Почта, телефон или @ник', 'Email, phone or @username');
+  task.setCustomValidity('');
+  contact.setCustomValidity('');
+  refreshExtras();
+}
+choice.addEventListener('click', () => {
+  extras.open = true;
+  const picked = extras.querySelector('input[name="type"]:checked');
+  if (picked) {
+    picked.focus({preventScroll:true});
+    picked.closest('fieldset').scrollIntoView({block:'center'});
+  }
+});
+document.getElementById('collapse').addEventListener('click', () => {
+  extras.open = false;
+  summary.focus();
+  summary.scrollIntoView({block:'center'});
+});
+resetOptions.addEventListener('click', () => {
+  if (sending) return;
+  for (const field of optionalFields) {
+    if (field.type === 'radio') field.checked = false;
+    else field.value = '';
+  }
+  const service = extras.querySelector('input[name="type"]');
+  service.dispatchEvent(new Event('input',{bubbles:true}));
+  service.dispatchEvent(new Event('change',{bubbles:true}));
+  summary.focus();
+});
+window.addEventListener('pageshow', refreshLanguage);
+refreshLanguage();
 function updateEmail() {
-  const text = [draft(), customer.value.trim(), contact.value.trim()].filter(Boolean).join('\n\n');
+  const text = [edited ? message.value.trim() : buildText(), customer.value.trim(), contact.value.trim()].filter(Boolean).join('\n\n');
   backup.href = email.href = 'mailto:salmonslab@gmail.com?subject=' +
     encodeURIComponent(labels[currentLanguage()].subject) + '&body=' + encodeURIComponent(text);
 }
@@ -66,14 +114,14 @@ function showReview(open) {
   }
 }
 review.addEventListener('click', () => {
-  if (result.hidden) {
-    for (const field of form.querySelectorAll('input[type=radio]')) {
-      if (!field.reportValidity()) return;
-    }
-  }
+  if (result.hidden && !checkTask()) return;
   showReview(result.hidden);
   if (!result.hidden) result.querySelector('h2').focus();
 });
+function checkTask() {
+  task.setCustomValidity(task.value.trim() ? '' : tr('Опишите задачу в двух словах.', 'Please describe the project.'));
+  return task.reportValidity();
+}
 function validContact(value) {
   const digits = value.replace(/\D/g, '');
   return /^@[A-Za-z][A-Za-z0-9_]{4,31}$/.test(value) ||
@@ -96,20 +144,20 @@ function showError(code) {
 }
 form.addEventListener('input', event => {
   contact.setCustomValidity('');
-  message.setCustomValidity('');
+  task.setCustomValidity('');
   failure.hidden = true;
+  if (extras.contains(event.target)) refreshExtras();
   if (event.target === message) {
     edited = true;
     copyStatus.textContent = '';
-  } else if (fieldNames.includes(event.target.name)) {
+  } else if (event.target === task || (extras.contains(event.target) && event.target !== customer)) {
     edited = false;
     showReview(false);
   }
   if (!result.hidden) updateEmail();
 });
 new MutationObserver(() => {
-  contact.setCustomValidity('');
-  message.setCustomValidity('');
+  refreshLanguage();
   if (!result.hidden && !edited) message.value = buildText();
   if (!failure.hidden) showError(lastError);
   if (!result.hidden) updateEmail();
@@ -120,23 +168,18 @@ function busy(flag) {
   submit.disabled = review.disabled = flag;
   status.hidden = !flag;
   form.setAttribute('aria-busy', String(flag));
-  for (const item of form.querySelectorAll('input, textarea, #quote-copy')) item.disabled = flag;
+  for (const item of form.querySelectorAll('input, textarea, #quote-copy, #reset-options, #collapse, #service-choice')) item.disabled = flag;
+  if (!flag) refreshExtras();
 }
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (sending || form.hidden) return;
+  if (sending || form.hidden || !checkTask()) return;
   if (!validContact(contact.value.trim())) {
     contact.setCustomValidity(tr('Укажите почту, телефон или ник Telegram с @.', 'Enter an email, phone number or Telegram username starting with @.'));
     contact.reportValidity();
     return;
   }
-  const brief = draft();
-  if (brief.length < 10 || brief.length > 3400) {
-    showReview(true);
-    message.setCustomValidity(tr('Текст заявки должен содержать от 10 до 3 400 знаков.', 'Please use 10 to 3,400 characters.'));
-    message.reportValidity();
-    return;
-  }
+  const brief = buildText();
   const data = { lang:currentLanguage(), contact:contact.value.trim(), customer:customer.value.trim(),
     brief, consent:form.elements.consent.checked, website:form.elements.website.value, version:1 };
   failure.hidden = true;
@@ -177,13 +220,12 @@ form.addEventListener('submit', async event => {
 document.getElementById('another').addEventListener('click', () => {
   receipt.hidden = true;
   form.hidden = lead.hidden = false;
-  const first = form.querySelector('input[type=radio]');
-  if (requestedService) {
-    for (const option of form.querySelectorAll('input[name=type]')) option.checked = option.value === requestedService;
-  }
-  first.dispatchEvent(new Event('change', {bubbles:true}));
-  (form.querySelector('input:checked') || first).focus();
-  document.querySelector('.quote h1').scrollIntoView();
+  extras.open = false;
+  for (const option of extras.querySelectorAll('input[name=type]')) option.checked = option.value === requestedService;
+  extras.querySelector('input[name=type]').dispatchEvent(new Event('change', {bubbles:true}));
+  refreshLanguage();
+  task.focus({preventScroll:true});
+  document.querySelector('.quote h1').scrollIntoView({block:'start'});
 });
 
 document.getElementById("quote-copy").addEventListener("click", async () => {

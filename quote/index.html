@@ -8,12 +8,12 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
   <link rel="preload" href="../fonts/ceh-mono-variable-1.8.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts/ceh.css">
-  <title>Запрос на ролик — ЦЕХ ЛОСОСЯ / Salmon’s Lab</title>
+  <title>Заказать ролик — ЦЕХ ЛОСОСЯ / Salmon’s Lab</title>
   <meta name="description" content="Расскажите о ролике и оставьте контакт. Влад из «Цеха Лосося» ответит по срокам и стоимости.">
   <link rel="stylesheet" href="../portfolio.css?v=ceh18body">
   <script src="../language.js" defer></script>
-  <link rel="stylesheet" href="send.css?v=1">
-  <script src="quote.js?v=7" defer></script>
+  <link rel="stylesheet" href="send.css?v=2">
+  <script src="quote.js?v=8" defer></script>
   <script src="../rates.js?v=5" defer></script>
   <script defer src="../metrika.js"></script>
 </head>
@@ -21,71 +21,89 @@
 <header class="top"><div class="wrap bar"><a class="wordmark brand" href="../"><img src="../img/salmonslab-logo.png" alt="Цех Лосося / Salmon’s Lab" width="1584" height="672"></a><div class="lang" aria-label="Language"><button type="button" data-set-lang="ru" aria-pressed="true">RU</button><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div></div></header>
 <main class="wrap section quote">
   <a href="../#services">← <span lang="ru">Услуги и цены</span><span lang="en">Services &amp; rates</span></a>
-  <h1><span lang="ru">Запрос на ролик</span><span lang="en">Request a video quote</span></h1>
-  <p class="lead"><span lang="ru">Расскажите, какой ролик нужен, и оставьте контакт. Я отвечу по срокам и стоимости.</span><span lang="en">Tell me about your video and how to reach you. I’ll get back to you with a timeline and a quote.</span></p>
+  <h1><span lang="ru">Заказать ролик</span><span lang="en">Request a video</span></h1>
+  <p class="lead"><span lang="ru">Я оценю сроки и стоимость.</span><span lang="en">I’ll reply with a timeline and a quote.</span></p>
   <form id="quote-form" method="post" class="ym-hide-content">
-      <fieldset><legend><span lang="ru">Что нужно сделать</span><span lang="en">Service</span></legend><div class="options">
-        <label class="choice"><input type="radio" name="type" value="ad" required><span><span lang="ru">Рекламный ролик</span><span lang="en">Video ad</span></span></label>
-        <label class="choice"><input type="radio" name="type" value="motion"><span><span lang="ru">Моушен-дизайн</span><span lang="en">Motion design</span></span></label>
-        <label class="choice"><input type="radio" name="type" value="ai"><span><span lang="ru">AI-видео</span><span lang="en">AI video</span></span></label>
-        <label class="choice"><input type="radio" name="type" value="resize"><span><span lang="ru">Адаптация ролика</span><span lang="en">Video resize</span></span></label>
-        <label class="choice"><input type="radio" name="type" value="localize"><span><span lang="ru">Локализация ролика</span><span lang="en">Video localization</span></span></label>
-        <label class="choice"><input type="radio" name="type" value="campaign"><span><span lang="ru">Пакет кампании</span><span lang="en">Campaign package</span></span></label>
-        <label class="choice"><input type="radio" name="type" value="unsure"><span><span lang="ru">Нужна консультация</span><span lang="en">Help me decide</span></span></label>
-      </div><output id="price-hint" aria-live="polite"></output></fieldset>
-      <div class="quote-fields">
-        <label><span lang="ru">Где покажете ролик?</span><span lang="en">Where will it run?</span><input type="text" name="channel" maxlength="160"></label>
-        <label><span lang="ru">Что должен сделать зритель?</span><span lang="en">What should viewers do?</span><input type="text" name="goal" maxlength="200"></label>
-      </div>
-      <fieldset><legend><span lang="ru">Длительность</span><span lang="en">Duration</span></legend><div class="options">
-        <label class="choice"><input type="radio" name="duration" value="short" required><span><span lang="ru">До 15 сек.</span><span lang="en">Up to 15 sec</span></span></label>
-        <label class="choice"><input type="radio" name="duration" value="medium"><span><span lang="ru">15–30 сек.</span><span lang="en">15–30 sec</span></span></label>
-        <label class="choice"><input type="radio" name="duration" value="long"><span><span lang="ru">Больше 30 сек.</span><span lang="en">Over 30 sec</span></span></label>
-        <label class="choice"><input type="radio" name="duration" value="unsure"><span><span lang="ru">Пока не знаю</span><span lang="en">Not sure yet</span></span></label>
-      </div></fieldset>
-      <fieldset><legend><span lang="ru">Форматы</span><span lang="en">Formats</span></legend><div class="options">
-        <label class="choice"><input type="radio" name="format" value="vertical" required><span><span lang="ru">Вертикальный 9:16</span><span lang="en">Vertical 9:16</span></span></label>
-        <label class="choice"><input type="radio" name="format" value="landscape"><span><span lang="ru">Горизонтальный 16:9</span><span lang="en">Horizontal 16:9</span></span></label>
-        <label class="choice"><input type="radio" name="format" value="square"><span><span lang="ru">Квадратный 1:1</span><span lang="en">Square 1:1</span></span></label>
-        <label class="choice"><input type="radio" name="format" value="multiple"><span><span lang="ru">Несколько форматов</span><span lang="en">Multiple formats</span></span></label>
-        <label class="choice"><input type="radio" name="format" value="unsure"><span><span lang="ru">Пока не знаю</span><span lang="en">Not sure yet</span></span></label>
-      </div></fieldset>
-      <fieldset><legend><span lang="ru">Исходные материалы</span><span lang="en">Source material</span></legend><div class="options">
-        <label class="choice"><input type="radio" name="assets" value="ready" required><span><span lang="ru">Есть готовые материалы</span><span lang="en">Assets are ready</span></span></label>
-        <label class="choice"><input type="radio" name="assets" value="partial"><span><span lang="ru">Есть часть материалов</span><span lang="en">Some assets are ready</span></span></label>
-        <label class="choice"><input type="radio" name="assets" value="none"><span><span lang="ru">Нужно разработать с нуля</span><span lang="en">Start from scratch</span></span></label>
-        <label class="choice"><input type="radio" name="assets" value="unsure"><span><span lang="ru">Пока не знаю</span><span lang="en">Not sure yet</span></span></label>
-      </div></fieldset>
-      <div class="quote-fields">
-        <label><span lang="ru">Дедлайн (если известен)</span><span lang="en">Deadline (if known)</span><input type="date" name="deadline"></label>
-        <label><span lang="ru">Ваш бюджет с валютой</span><span lang="en">Budget and currency</span><input type="text" name="budget" maxlength="80"></label>
-      </div>
-      <label><span lang="ru">Задача, ссылки на материалы и референсы</span><span lang="en">Brief, assets and reference links</span>
-        <small><span lang="ru">Для адаптаций укажите нужные размеры, для локализации — языки.</span><span lang="en">Include target sizes for adaptations and languages for localization.</span></small><textarea name="details" rows="4" maxlength="2000"></textarea></label>
-      <button id="review" type="button" aria-controls="quote-result" aria-expanded="false" disabled><span lang="ru">Посмотреть текст или отправить по почте</span><span lang="en">Review the text or send by email</span></button>
-  <section id="quote-result" hidden>
-    <h2 tabindex="-1"><span lang="ru">Текст заявки</span><span lang="en">Your request</span></h2>
-    <label><span lang="ru">Текст можно отредактировать перед отправкой</span><span lang="en">You can edit the text before sending</span><textarea id="quote-message" rows="10"></textarea></label>
-    <div class="actions">
-      <a class="button" id="quote-email" href="mailto:salmonslab@gmail.com"><span lang="ru">Открыть письмо</span><span lang="en">Open email draft</span></a>
-      <button class="button" type="button" id="quote-copy"><span lang="ru">Скопировать текст</span><span lang="en">Copy text</span></button>
+    <div id="selection" hidden>
+      <button id="service-choice" type="button" aria-controls="extras"></button>
+      <output id="price-hint" aria-live="polite"></output>
     </div>
-    <p id="quote-status" role="status"></p>
-  </section>
-      <section id="reply">
-        <h2><span lang="ru">Как с вами связаться?</span><span lang="en">How can I reach you?</span></h2>
+    <label class="main-field">
+      <span lang="ru">Что нужно сделать?</span><span lang="en">What do you need?</span>
+      <textarea id="task" name="details" rows="3" maxlength="2000" required dir="auto" placeholder="Например, ролик для кофейни на 15 секунд"></textarea>
+    </label>
+    <label class="main-field">
+      <span lang="ru">Как с вами связаться?</span><span lang="en">How can I reach you?</span>
+      <input id="contact" name="contact" type="text" required maxlength="150" autocapitalize="off" spellcheck="false" autocomplete="off" dir="auto" placeholder="Почта, телефон или @ник">
+    </label>
+    <details id="extras">
+      <summary><span lang="ru">Детали проекта</span><span lang="en">Project details</span><small id="extras-summary"><span lang="ru">необязательно</span><span lang="en">optional</span></small></summary>
+      <div class="extras-body">
         <div class="quote-fields">
-          <label><span lang="ru">Почта, телефон или @ник в Telegram</span><span lang="en">Email, phone or Telegram @username</span><input id="contact" name="contact" type="text" required maxlength="150" autocapitalize="off" spellcheck="false" autocomplete="off" dir="auto"></label>
-          <label><span lang="ru">Имя (необязательно)</span><span lang="en">Name (optional)</span><input name="customer" type="text" maxlength="80" autocomplete="name" dir="auto"></label>
+          <label><span lang="ru">Срок</span><span lang="en">Deadline</span><input type="date" name="deadline"></label>
+          <label><span lang="ru">Бюджет с валютой</span><span lang="en">Budget and currency</span><input type="text" name="budget" maxlength="80"></label>
         </div>
-        <label class="trap" aria-hidden="true">Website<input type="text" name="website" autocomplete="off" tabindex="-1"></label>
-        <label class="consent"><input type="checkbox" name="consent" required><span><span lang="ru">Согласен на передачу заявки и контакта Владу из «Цеха Лосося» через Telegram для оценки проекта и ответа.</span><span lang="en">I agree to share my request and contact details with Vlad at Salmon’s Lab via Telegram for a quote and a reply.</span></span></label>
-        <div class="actions">
-          <button type="submit" class="button primary" id="send" disabled><span lang="ru">Отправить заявку</span><span lang="en">Send request</span></button>
-          <span id="sending" role="status" hidden><span lang="ru">Отправляю…</span><span lang="en">Sending…</span></span>
+        <fieldset id="service-options"><legend><span lang="ru">Услуга</span><span lang="en">Service</span></legend><div class="options">
+          <label class="choice"><input type="radio" name="type" value="ad"><span><span lang="ru">Рекламный ролик</span><span lang="en">Video ad</span></span></label>
+          <label class="choice"><input type="radio" name="type" value="motion"><span><span lang="ru">Моушен-дизайн</span><span lang="en">Motion design</span></span></label>
+          <label class="choice"><input type="radio" name="type" value="ai"><span><span lang="ru">AI-видео</span><span lang="en">AI video</span></span></label>
+          <label class="choice"><input type="radio" name="type" value="resize"><span><span lang="ru">Адаптация ролика</span><span lang="en">Video resize</span></span></label>
+          <label class="choice"><input type="radio" name="type" value="localize"><span><span lang="ru">Локализация ролика</span><span lang="en">Video localization</span></span></label>
+          <label class="choice"><input type="radio" name="type" value="campaign"><span><span lang="ru">Пакет кампании</span><span lang="en">Campaign package</span></span></label>
+          <label class="choice"><input type="radio" name="type" value="unsure"><span><span lang="ru">Нужна консультация</span><span lang="en">Help me decide</span></span></label>
+        </div></fieldset>
+        <fieldset><legend><span lang="ru">Длительность</span><span lang="en">Duration</span></legend><div class="options">
+          <label class="choice"><input type="radio" name="duration" value="short"><span><span lang="ru">До 15 сек.</span><span lang="en">Up to 15 sec</span></span></label>
+          <label class="choice"><input type="radio" name="duration" value="medium"><span><span lang="ru">15–30 сек.</span><span lang="en">15–30 sec</span></span></label>
+          <label class="choice"><input type="radio" name="duration" value="long"><span><span lang="ru">Больше 30 сек.</span><span lang="en">Over 30 sec</span></span></label>
+          <label class="choice"><input type="radio" name="duration" value="unsure"><span><span lang="ru">Пока не знаю</span><span lang="en">Not sure yet</span></span></label>
+        </div></fieldset>
+        <fieldset><legend><span lang="ru">Форматы</span><span lang="en">Formats</span></legend><div class="options">
+          <label class="choice"><input type="radio" name="format" value="vertical"><span><span lang="ru">Вертикальный 9:16</span><span lang="en">Vertical 9:16</span></span></label>
+          <label class="choice"><input type="radio" name="format" value="landscape"><span><span lang="ru">Горизонтальный 16:9</span><span lang="en">Horizontal 16:9</span></span></label>
+          <label class="choice"><input type="radio" name="format" value="square"><span><span lang="ru">Квадратный 1:1</span><span lang="en">Square 1:1</span></span></label>
+          <label class="choice"><input type="radio" name="format" value="multiple"><span><span lang="ru">Несколько форматов</span><span lang="en">Multiple formats</span></span></label>
+          <label class="choice"><input type="radio" name="format" value="unsure"><span><span lang="ru">Пока не знаю</span><span lang="en">Not sure yet</span></span></label>
+        </div></fieldset>
+        <fieldset><legend><span lang="ru">Исходные материалы</span><span lang="en">Source material</span></legend><div class="options">
+          <label class="choice"><input type="radio" name="assets" value="ready"><span><span lang="ru">Есть готовые материалы</span><span lang="en">Assets are ready</span></span></label>
+          <label class="choice"><input type="radio" name="assets" value="partial"><span><span lang="ru">Есть часть материалов</span><span lang="en">Some assets are ready</span></span></label>
+          <label class="choice"><input type="radio" name="assets" value="none"><span><span lang="ru">Нужно разработать с нуля</span><span lang="en">Start from scratch</span></span></label>
+          <label class="choice"><input type="radio" name="assets" value="unsure"><span><span lang="ru">Пока не знаю</span><span lang="en">Not sure yet</span></span></label>
+        </div></fieldset>
+        <div class="quote-fields">
+          <label><span lang="ru">Где покажете ролик?</span><span lang="en">Where will it run?</span><input type="text" name="channel" maxlength="160"></label>
+          <label><span lang="ru">Что должен сделать зритель?</span><span lang="en">What should viewers do?</span><input type="text" name="goal" maxlength="200"></label>
         </div>
-        <div id="failure" tabindex="-1" role="alert" hidden><p></p><a id="mail-backup" href="mailto:salmonslab@gmail.com"><span lang="ru">Отправить по почте</span><span lang="en">Send by email</span></a></div>
-      </section>
+        <label><span lang="ru">Ваше имя</span><span lang="en">Your name</span><input name="customer" type="text" maxlength="80" autocomplete="name" dir="auto"></label>
+        <div class="extra-actions">
+          <button type="button" id="reset-options"><span lang="ru">Сбросить детали</span><span lang="en">Clear details</span></button>
+          <button type="button" id="collapse"><span lang="ru">Готово</span><span lang="en">Done</span></button>
+        </div>
+      </div>
+    </details>
+    <div id="reply">
+      <label class="trap" aria-hidden="true">Website<input type="text" name="website" autocomplete="off" tabindex="-1"></label>
+      <label class="consent">
+        <input type="checkbox" name="consent" required>
+        <span><span lang="ru">Согласен передать Владу заявку и контакт через Telegram для оценки проекта и ответа.</span><span lang="en">I agree to share my request and contact details with Vlad via Telegram for a quote and a reply.</span></span>
+      </label>
+      <div class="actions">
+        <button type="submit" class="button primary" id="send" disabled><span lang="ru">Отправить заявку</span><span lang="en">Send request</span></button>
+        <span id="sending" role="status" hidden><span lang="ru">Отправляю…</span><span lang="en">Sending…</span></span>
+        <button id="review" type="button" aria-controls="quote-result" aria-expanded="false" disabled><span lang="ru">По почте</span><span lang="en">By email</span></button>
+      </div>
+      <div id="failure" tabindex="-1" role="alert" hidden><p></p><a id="mail-backup" href="mailto:salmonslab@gmail.com"><span lang="ru">Отправить по почте</span><span lang="en">Send by email</span></a></div>
+    </div>
+    <section id="quote-result" hidden>
+      <h2 tabindex="-1"><span lang="ru">Отправить по почте</span><span lang="en">Send by email</span></h2>
+      <label><span lang="ru">Можно изменить текст письма.</span><span lang="en">You can edit your email below.</span><textarea id="quote-message" rows="10"></textarea></label>
+      <div class="actions">
+        <a class="button" id="quote-email" href="mailto:salmonslab@gmail.com"><span lang="ru">Открыть письмо</span><span lang="en">Open email draft</span></a>
+        <button class="button" type="button" id="quote-copy"><span lang="ru">Скопировать текст</span><span lang="en">Copy text</span></button>
+      </div>
+      <p id="quote-status" role="status"></p>
+    </section>
   </form>
   <section id="receipt" tabindex="-1" hidden>
     <h2><span lang="ru">Заявка принята</span><span lang="en">Request received</span></h2>
