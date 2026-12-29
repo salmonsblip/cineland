@@ -3,7 +3,7 @@
 .quote .lead { max-width:none; margin-top:.7rem; line-height:1.5; text-wrap:pretty; }
 .quote form { margin-top:1.4rem; }
 .main-field { display:block; font-size:1.08rem; line-height:1.3; font-weight:650; margin-bottom:1.1rem; }
-.quote .main-field :is(input:not([type="radio"]),textarea) { font:400 1rem/1.45 var(--ceh); padding:.75rem .9rem; margin-top:.45rem; }
+.quote .main-field :is(input:not([type="radio"]),textarea) { font:400 1rem/1.45 var(--proza); padding:.75rem .9rem; margin-top:.45rem; }
 .quote ::placeholder { color:#6b6a65; opacity:1; }
 .quote :is(input,textarea,summary) { scroll-margin-block:6rem 1rem; }
 #selection:not([hidden]) { display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem .9rem; padding:.7rem 1rem; margin-bottom:1.2rem; background:#fff7f2; border-inline-start:.25rem solid var(--accent); }

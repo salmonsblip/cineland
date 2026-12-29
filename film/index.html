@@ -26,7 +26,7 @@
 <link rel="icon" href="../favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" sizes="180x180">
 <link rel="preload" href="../fonts/ceh-mono-variable-1.8.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fonts/ceh.css">
+<link rel="stylesheet" href="../fonts/ceh.css?v=proza15">
 <title>Film portfolio — Salmon’s Lab</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -34,7 +34,7 @@
 :root{
   --paper:#EDEFF0; --ink:#15171A; --muted:#5B6168; --line:#C7CBCF; --slot:#DADDE0; --salmon:#D9644C; --on-salmon:#FFFFFF;
   --f-display:var(--ceh);
-  --f-body:var(--ceh);
+  --f-body:var(--proza);
   --f-mono:var(--ceh);
   --s1:.75rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem; --s6:6rem;
   --maxw:1200px;
@@ -82,7 +82,7 @@ nav.links a:hover{color:var(--ink)}
 @media (min-width:900px){.hero-row{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 .lede{font-size:1.15rem;max-width:44ch}
 .cta-row{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s3)}
-.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;text-decoration:none;padding:.8rem 1.15rem;border:1px solid var(--ink);border-radius:2px;cursor:pointer;background:none;color:var(--ink);font-family:var(--f-body)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.95rem;text-decoration:none;padding:.8rem 1.15rem;border:1px solid var(--ink);border-radius:2px;cursor:pointer;background:none;color:var(--ink);font-family:var(--f-mono)}
 .btn.solid{background:var(--salmon);border-color:var(--salmon);color:var(--on-salmon)}
 .btn:hover{transform:translateY(-1px)}
 .hero-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
@@ -110,7 +110,7 @@ section.block{padding-block:var(--s6) 0}
 
 /* work */
 .tabs{display:flex;gap:.25rem;flex-wrap:wrap;margin-bottom:var(--s3)}
-.tabs button{all:unset;cursor:pointer;padding:.5rem .9rem;border:1px solid var(--line);border-radius:2px;font-size:.9rem;color:var(--muted)}
+.tabs button{all:unset;font-family:var(--f-mono);cursor:pointer;padding:.5rem .9rem;border:1px solid var(--line);border-radius:2px;font-size:.9rem;color:var(--muted)}
 .tabs button[aria-selected="true"]{border-color:var(--ink);color:var(--ink);font-weight:600}
 .tabs button:focus-visible{outline:2px solid var(--salmon)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4) var(--s3)}

@@ -6,7 +6,16 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "CEH Proza Variable";
+  src: url("ceh-proza-variable-1.5.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
+  --proza: "CEH Proza Variable", Arial, sans-serif;
   --ceh: "CEH Mono Variable", ui-monospace, Consolas, monospace;
   font-optical-sizing: auto;
 }
