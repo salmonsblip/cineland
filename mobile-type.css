@@ -1,0 +1,73 @@
+/* Главная salmonslab.com. Подключить после portfolio.css и wg/case.css.
+   Первая ссылка меню должна содержать обе подписи из nav-services.html. */
+.polar nav .rates-short { display: none; }
+@media (max-width: 28rem) {
+  .polar nav .rates-long { display: none; }
+  .polar nav .rates-short { display: inline; }
+}
+
+@media (max-width: 45rem) {
+  .polar nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .25rem .5rem;
+  }
+  .polar nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-block: .375rem;
+    font-size: clamp(.8125rem, 3.6vw, .875rem);
+    line-height: 1.25;
+    text-shadow: none;
+  }
+
+  .task-links strong {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+  .task-links p {
+    font-size: .9375rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  #services .service > strong {
+    font-size: clamp(1.125rem, 4.65vw, 1.25rem);
+    line-height: 1.2;
+  }
+  #posters .case-type,
+  #wargaming .case-type,
+  #koritsa .case-type {
+    font-size: .75rem;
+    line-height: 1.4;
+    letter-spacing: .02em;
+  }
+}
+
+@media (max-width: 22rem) {
+  .polar nav {
+    padding-inline: .25rem;
+  }
+  .polar nav .nav-order {
+    padding-inline: .3125rem;
+  }
+  .task-links a {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: .625rem;
+  }
+}
+
+/* Keep room for a non-overlay scrollbar at the two tightest widths. */
+@media (max-width: 22rem) {
+  .polar nav { column-gap: clamp(.25rem, 100% - 100vw + 1.5rem, .5rem); }
+}
+@media (28rem < width <= 30rem) {
+  .polar nav {
+    padding-inline: clamp(.375rem, 100% - 100vw + 2.15rem, .65rem);
+    column-gap: clamp(.25rem, 100% - 100vw + 2rem, .5rem);
+  }
+}
