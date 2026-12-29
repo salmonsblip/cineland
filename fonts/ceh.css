@@ -15,7 +15,19 @@
 }
 
 :root {
+  --body-weight: 450;
+  --body-tracking: -0.015em;
   --proza: "CEH Proza Variable", Arial, sans-serif;
   --ceh: "CEH Mono Variable", ui-monospace, Consolas, monospace;
   font-optical-sizing: auto;
+}
+
+/* Keep display and interface type independent of the reading text. */
+:where(p, li, dd, .quote label, .quote input, .quote textarea, .quote small, figure figcaption) {
+  font-weight: var(--body-weight);
+  letter-spacing: var(--body-tracking);
+}
+:where(.mono, .label, .tag, .btn, .button, .footer p, .march-game, .march-rank) {
+  font-weight: normal;
+  letter-spacing: normal;
 }
