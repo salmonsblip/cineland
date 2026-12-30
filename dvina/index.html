@@ -1,0 +1,102 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' blob:; media-src blob:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="theme-color" content="#153a48"><meta name="robots" content="noindex,nofollow">
+<title>Двина · Вход в игру</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff4d8;background:#143846;min-height:100vh;min-height:100svh;display:grid;place-items:center;isolation:isolate;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(28deg,transparent 49.6%,#bbf5fa0c 50%,transparent 50.4%) 0 0/140px 74px,linear-gradient(-28deg,transparent 49.6%,#bbf5fa0c 50%,transparent 50.4%) 0 0/140px 74px,radial-gradient(ellipse at 48% 43%,#295764 0,#143a48 62%,#112f3b 100%)}
+main{width:min(310px,86vw);text-align:center;padding:clamp(16px,5vh,48px) 0}
+.emblem{width:53px;height:55px}
+h1{font:bold clamp(38px,10vw,50px)/1.1 Georgia,serif;letter-spacing:.085em;text-indent:.085em;margin:10px 0}
+p{margin:0;font-size:14px;color:#cce0db;letter-spacing:.13em;text-transform:uppercase;font-weight:600}
+label{display:block;color:#f8eed5;margin:36px 0 12px}
+input,button{width:100%;border-radius:13px;font:inherit;min-height:54px;-webkit-appearance:none;appearance:none}
+input{display:block;background:#0c2e3bc9;color:#fff7e6;border:1px solid #679497;font-size:28px;letter-spacing:.72em;text-indent:.72em;text-align:center;padding:7px 0;caret-color:#ffc073}
+input:focus-visible,button:focus-visible{outline:2px solid #ffd290;outline-offset:3px}
+input::placeholder{color:#7a9fa7;opacity:1}
+button{color:#153847;background:#ffca7b;border:0;margin-top:16px;font-weight:700;cursor:pointer}
+button:active{background:#ffb660}button:disabled{opacity:.83;cursor:progress}
+[role=alert]{color:#ffdcab;font-size:15px;margin-top:14px} [role=alert]:empty{display:none}
+@media(max-height:500px){.emblem{height:34px;width:36px}h1{font-size:30px;margin:3px 0 6px}label{margin-top:14px}}
+progress{appearance:none;-webkit-appearance:none;width:100%;height:6px;border:0;border-radius:4px;overflow:hidden;background:#10313d;accent-color:#ffc16d;margin-top:18px}progress::-webkit-progress-bar{background:#10313d}progress::-webkit-progress-value{background:#ffc16d}button:disabled,input:disabled{cursor:default}#hint{line-height:1.55}</style></head>
+<body><main><svg class="emblem" aria-hidden="true" viewBox="0 0 54 56"><path fill="#f3bf73" d="M25 1h2v7l5 8v14h-5V18h-2v12h-5V16l5-8zM9 29V17l5-5 4 5v13zm25 1V14l5 4 5-4v15z"/><path d="M4 35q6-5 12 0t12 0 12 0 11 0M4 43q6-5 12 0t12 0 12 0 11 0M12 50q5 4 12 0t12 0 7 0" fill="none" stroke="#fff4d8" stroke-width="3.3" stroke-linecap="round"/></svg>
+<h1>ДВИНА</h1><p>Архангельск · 1910–2050</p>
+<form method="post" autocomplete="off">
+<label for="code">Введите PIN-код</label>
+<input id="code" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" required placeholder="••••" autocomplete="off" enterkeyhint="go" aria-describedby="hint">
+<div id="hint" role="alert"></div>
+<button type="submit" disabled>Войти в игру</button>
+<progress value="0" max="100" id="stage" aria-label="Загрузка карты" hidden></progress><noscript>Включите JavaScript в браузере для запуска игры.</noscript></form>
+</main><script>
+(()=>{
+'use strict';
+const form=document.querySelector('form'), btn=form.querySelector('button'), field=form.querySelector('input'), msg=document.querySelector('#hint'), progress=document.querySelector('#stage');
+const asset='./city-dea39d85bcab.bin', byteCount=3749028, fingerprint='dea39d85bcab6f347990ef5197e4609105cab1dbebf115869d2edb9de3e0de1a';
+let payload, busy=false;
+function checkLink(){
+  const link=location.hash.slice(1);
+  let issue='';
+  if(!/^[A-Za-z0-9_-]{32}$/.test(link))issue='Откройте полную ссылку на игру, включая часть после #.';
+  else if(!window.isSecureContext||!window.crypto?.subtle||!window.DecompressionStream)issue='Откройте игру по HTTPS в актуальной версии Safari или Chrome.';
+  msg.textContent=issue;
+  field.disabled=btn.disabled=!!issue;
+  return !issue
+}
+const stage=(value,label)=>{progress.hidden=false;progress.value=value;btn.textContent=label};
+async function download(){
+  stage(4,'Загрузка карты…');
+  const response=await fetch(asset,{credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!response.ok)throw Error('download');
+  const blocks=new Uint8Array(byteCount);
+  let offset=0;
+  if(response.body?.getReader){
+    const reader=response.body.getReader();
+    for(;;){
+      const {done,value}=await reader.read();if(done)break;
+      blocks.set(value,offset);offset+=value.byteLength;
+      const percent=Math.round(100*offset/byteCount);
+      stage(4+0.74*percent,'Загрузка карты · '+percent+' %')
+    }
+  }else{
+    const bytes=new Uint8Array(await response.arrayBuffer());blocks.set(bytes);offset=bytes.length
+  }
+  if(offset!==byteCount)throw Error('download');
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',blocks)),v=>v.toString(16).padStart(2,'0')).join('');
+  if(hash!==fingerprint)throw Error('integrity');
+  return blocks
+}
+async function openGame(e){
+  e.preventDefault();
+  if(busy||!checkLink()||!form.reportValidity())return;
+  const secret=location.hash.slice(1),pin=field.value;
+  busy=true;btn.disabled=field.disabled=true;field.blur();field.value='';
+  let error='Не удалось загрузить карту. Проверьте соединение и попробуйте ещё раз.';
+  try {
+    payload??=await download();
+    stage(81,'Проверка PIN-кода…');
+    const material=await crypto.subtle.importKey('raw',new TextEncoder().encode('dvina-v1:'+secret+':'+pin),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',iterations:600000,hash:'SHA-256',salt:payload.slice(0,16)},material,{name:'AES-GCM',length:256},false,['decrypt']);
+    error='Не подошёл PIN-код или ссылка. Попробуйте ещё раз.';
+    const content=await crypto.subtle.decrypt({name:'AES-GCM',iv:payload.slice(16,28)},key,payload.subarray(28));
+    error='Не удалось распаковать город. Обновите страницу и попробуйте снова.';
+    stage(94,'Открываем город…');
+    const stream=new Blob([content]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const html=await new Response(stream).text();
+    if(!html.startsWith('<!DOCTYPE html>')||!html.includes('id="loadTrack"'))throw Error('game');
+    if(location.hash.slice(1)!==secret)throw Error('link');
+    stage(100,'Карта готова');
+    payload=null;
+    document.open();
+    document.write(html);
+    document.close()
+  }catch{
+    busy=false;progress.hidden=true;field.disabled=btn.disabled=false;
+    msg.textContent=error;btn.textContent='Войти в игру';field.focus()
+  }
+}
+form.addEventListener('submit',openGame);
+window.addEventListener('hashchange',()=>{if(!busy)checkLink()});
+checkLink()
+})();
+</script></body></html>
