@@ -2,7 +2,9 @@
   const tau = 2*Math.PI, {sin,cos} = Math;
   const atlas = [0,1].map(i=>{
     const img = new Image();
-    img.src='img/polar-'+i+'.webp';
+    const file='img/polar-'+i+'.webp';
+    img.src=window.cehMedia ? cehMedia(file) : file;
+    img.dataset.original=file;
     return img;
   });
   const sprites = {
@@ -59,7 +61,7 @@
   const stills=()=>document.querySelectorAll('canvas[data-scene]').forEach(canvas=>{
     render(canvas,Number(canvas.dataset.frame??.45));
   });
-  Promise.all(atlas.map(img=>img.decode())).then(()=>{
+  Promise.all(atlas.map(img=>img.decode().catch(()=>{img.src=img.dataset.original;return img.decode()}))).then(()=>{
     stills();
     document.querySelectorAll('canvas[data-scene]:not([data-frame])').forEach(canvas=>observer.observe(canvas));
     motion.addEventListener('change',()=>motion.matches?stills():resume());

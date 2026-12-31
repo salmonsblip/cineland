@@ -51,7 +51,7 @@
 .wg-wide .button{text-shadow:none}
 .case-art{position:absolute;inset:0;z-index:-1}
 .case-art img,.case-art video{width:100%;height:100%;object-fit:cover;object-position:58% 50%}
-.case-band .night-view{left:36%;background:linear-gradient(90deg,#0c1322,transparent 35%),url('../img/koritsa.webp') center 43%/cover}
+.case-band .night-view{left:36%;background:linear-gradient(90deg,#0c1322,transparent 35%),var(--asset-koritsa) center 43%/cover}
 @media(min-width:1800px){.case-copy{width:88%}}
 @media(max-width:900px){
  .case-copy h3{font-size:4.1vw}
@@ -66,9 +66,12 @@
  .case-posters{width:93%;margin:1rem auto 0;height:auto;transform:rotate(-4deg);padding-block:1.25rem .4rem}
  .case-copy{padding-block:1.65rem 2rem}
  .case-copy h3{font-size:clamp(1.55rem,8vw,3.4rem);margin:.65rem 0 1.25rem}
- .case-band .night-view{left:0;background:url('../img/koritsa.webp') center 45%/cover}
+ .case-band .night-view{left:0;background:var(--asset-koritsa) center 45%/cover}
  .wg-wide .case-art img{object-position:right center}
  .wg-wide{background:#251f1c}
  .wg-wide .case-copy{width:100%;padding-inline:1.25rem}
  .case-type b{margin-right:.35rem}
 }
+
+:root { --asset-koritsa: url("https://ceh-core.taild75a42.ts.net/assets/4ade0bf/img/koritsa.webp"); }
+:root.pages-media { --asset-koritsa: url("../img/koritsa.webp"); }

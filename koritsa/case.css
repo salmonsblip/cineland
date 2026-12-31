@@ -54,12 +54,12 @@ details .photos{padding-bottom:2rem}
 }
 @media(prefers-reduced-motion:reduce){.viewer img{transition:none}}
 .identity,.architecture{padding-top:var(--space)}
-.tag:before{width:1.2em;height:1.35em;background:transparent url(petals.svg) center/contain no-repeat;border-radius:0}
+.tag:before{width:1.2em;height:1.35em;background:transparent var(--asset-petals) center/contain no-repeat;border-radius:0}
 .brand-board{display:grid;grid-template-columns:3fr 2fr;background:white}
 .word{display:grid;place-items:center;min-height:clamp(14rem,28vw,24rem)}
 .word div{width:83%;aspect-ratio:3.55;overflow:hidden}
 .word img{width:190%;max-width:none;height:auto;transform:translateY(-2.2%)}
-.pattern{background:#342e28 url(petals.svg) center/5.5rem 6.16rem}
+.pattern{background:#342e28 var(--asset-petals) center/5.5rem 6.16rem}
 .status{margin-top:1rem;font:var(--body-weight) 1rem/1.5 var(--proza);color:#544e46}
 .angles:not([hidden]){display:flex;gap:.45rem;margin-bottom:1.2rem;flex-wrap:wrap}
 .angles button{background:transparent;color:inherit;font:500 .92rem var(--ceh);border:1.5px solid;border-radius:2rem;padding:.54em 1.15em;cursor:pointer}
@@ -82,3 +82,6 @@ details .photos{padding-bottom:2rem}
  .angles button{min-height:44px;padding:.4em;font-size:.85rem}
  .sample summary{font-size:1.15rem}
 }
+
+:root { --asset-petals: url("https://ceh-core.taild75a42.ts.net/assets/4ade0bf/koritsa/petals.svg"); }
+:root.pages-media { --asset-petals: url("petals.svg"); }

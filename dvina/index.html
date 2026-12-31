@@ -1,6 +1,6 @@
 <!doctype html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' blob:; media-src blob:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="theme-color" content="#153a48"><meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' blob: https://ceh-core.taild75a42.ts.net; media-src blob:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="theme-color" content="#153a48"><meta name="robots" content="noindex,nofollow">
 <title>Двина · Вход в игру</title>
 <style>
 *{box-sizing:border-box}
@@ -45,8 +45,12 @@ function checkLink(){
 }
 const stage=(value,label)=>{progress.hidden=false;progress.value=value;btn.textContent=label};
 async function download(){
+  try{return await loadMap('https://ceh-core.taild75a42.ts.net/assets/4ade0bf/dvina/city-dea39d85bcab.bin',AbortSignal.timeout(9000))}
+  catch{return loadMap(asset)}
+}
+async function loadMap(address,signal){
   stage(4,'Загрузка карты…');
-  const response=await fetch(asset,{credentials:'omit',referrerPolicy:'no-referrer'});
+  const response=await fetch(address,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
   if(!response.ok)throw Error('download');
   const blocks=new Uint8Array(byteCount);
   let offset=0;

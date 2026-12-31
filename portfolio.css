@@ -166,7 +166,7 @@ figcaption { margin-top: .65rem; color: var(--muted); }
   position: absolute;
   z-index: -1;
   inset: 0 0 0 37%;
-  background: linear-gradient(90deg, #0c1322, transparent 39%), url("img/koritsa.webp") center 45% / cover;
+  background: linear-gradient(90deg, #0c1322, transparent 39%), var(--asset-koritsa) center 45% / cover;
 }
 .koritsa-card .meta { margin-bottom: .95rem; color: #ffcd9f; }
 .koritsa-card h2 { font-size: clamp(1.65rem, 3.35vw, 3rem); line-height: 1.1; }
@@ -266,7 +266,7 @@ figcaption { margin-top: .65rem; color: var(--muted); }
   .night-view {
     inset: 0 0 auto;
     height: clamp(13rem, 70vw, 26rem);
-    background: linear-gradient(0deg, #0c1322, transparent 44%), url("img/koritsa.webp") center 40% / cover;
+    background: linear-gradient(0deg, #0c1322, transparent 44%), var(--asset-koritsa) center 40% / cover;
   }
   .koritsa-card .meta { font-size: .72rem; }
   .koritsa-card p { font-size: .9rem; }
@@ -324,7 +324,7 @@ figcaption { margin-top: .65rem; color: var(--muted); }
 .quote #price-hint:empty { display: none; }
 .quote [tabindex="-1"] { scroll-margin-top: 7rem; }
 .holding { position: relative; isolation: isolate; min-height:100svh; }
-.holding::before { content:""; position:absolute; inset:0; background: linear-gradient(90deg,#0c1322 2%,#0c1322ee 34%,#0c132218 86%),url("img/koritsa.webp") right center/auto 100% no-repeat,#0c1322; z-index:-1; }
+.holding::before { content:""; position:absolute; inset:0; background: linear-gradient(90deg,#0c1322 2%,#0c1322ee 34%,#0c132218 86%),var(--asset-koritsa) right center/auto 100% no-repeat,#0c1322; z-index:-1; }
 .holding main { color:#fffaf1; min-height:70vh; border:0; }
 .holding .lead { color: #ffcd9f; }
 .holding h1 { max-width: 15ch; }
@@ -343,7 +343,7 @@ figcaption { margin-top: .65rem; color: var(--muted); }
   .contact .aurora-icon { top:0; right:-2rem; width:8rem; translate:0 -35%; }
   .contact .section { padding-right:0; padding-top:5rem; }
   .contact .button { font-size:.9rem; }
-  .holding::before { background: linear-gradient(0deg,#0c1322 18%,#0c1322cc 53%,transparent 90%),url("img/koritsa.webp") top center/cover,#0c1322; }
+  .holding::before { background: linear-gradient(0deg,#0c1322 18%,#0c1322cc 53%,transparent 90%),var(--asset-koritsa) top center/cover,#0c1322; }
   .holding main { padding-top:36vh; }
   .steps { gap:1.4rem 1rem; font-size:.88rem; }
   .service .sample { align-self:center; }
@@ -406,3 +406,6 @@ figcaption { margin-top: .65rem; color: var(--muted); }
 @keyframes draw {from {transform:scaleX(0)}}
 @keyframes develop {from {filter:brightness(.76) saturate(.55)}}
 @keyframes dusk {50% {filter:brightness(1.14) saturate(1.18);transform:scale(1.035)}}
+
+:root { --asset-koritsa: url("https://ceh-core.taild75a42.ts.net/assets/4ade0bf/img/koritsa.webp"); }
+:root.pages-media { --asset-koritsa: url("img/koritsa.webp"); }

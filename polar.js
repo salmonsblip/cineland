@@ -15,17 +15,20 @@ function showStill() {
   }
 }
 
-function selectVideo() {
+function selectVideo(local = false) {
   showStill();
   if (reducedMotion.matches || connection?.saveData ||
       ["slow-2g", "2g", "3g"].includes(connection?.effectiveType)) return;
 
   const current = attempt;
-  banner.src = mobile.matches ? "video/polar-mobile.mp4" : "video/polar.mp4";
+  const file = mobile.matches ? "video/polar-mobile.mp4" : "video/polar.mp4";
+  const primary = local !== true && window.cehMedia ? cehMedia(file) : file;
+  banner.src = primary;
   banner.muted = true;
-  timeout = setTimeout(showStill, 5000);
+  const fallback = () => primary.startsWith("https://ceh-core.") ? selectVideo(true) : showStill();
+  timeout = setTimeout(fallback, 5000);
   banner.play().catch(() => {
-    if (current === attempt) showStill();
+    if (current === attempt) fallback();
   });
 }
 
